@@ -74,11 +74,7 @@ export default function ContactForm() {
       newErrors.phone = 'Please enter a valid phone number';
     }
 
-    if (!formData.message.trim()) {
-      newErrors.message = 'Message is required';
-    } else if (formData.message.trim().length < 10) {
-      newErrors.message = 'Message must be at least 10 characters';
-    }
+    /* Removed message validation checks as message is now optional */
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -117,7 +113,7 @@ export default function ContactForm() {
         email: formData.email.trim(),
         phone: formData.phone.trim(),
         service: formData.service || 'general-enquiry',
-        message: formData.message.trim(),
+        message: formData.message.trim() || 'No additional message provided',
       },
     ]);
 
@@ -137,7 +133,7 @@ export default function ContactForm() {
       encodeURIComponent(`*Phone:* ${formData.phone.trim()}`),
       encodeURIComponent(`*Email:* ${formData.email.trim()}`),
       encodeURIComponent(`*Service:* ${selectedServiceLabel}`),
-      encodeURIComponent(`*Message:* ${formData.message.trim()}`),
+      encodeURIComponent(`*Message:* ${formData.message.trim() || 'Quick callback / enquiry'}`),
     ];
 
     const url = `https://wa.me{encodedLines.join('%0A')}`;
@@ -270,7 +266,7 @@ export default function ContactForm() {
 
       <div>
         <label htmlFor="message" className="block text-sm font-semibold text-gray-700 mb-2">
-          Project Message *
+          Project Message (Optional)
         </label>
         <textarea
           id="message"
