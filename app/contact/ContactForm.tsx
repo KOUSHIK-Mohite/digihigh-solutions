@@ -23,6 +23,7 @@ export default function ContactForm() {
   const searchParams = useSearchParams();
   const [isLoading, setIsLoading] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [whatsappRedirectUrl, setWhatsappRedirectUrl] = useState<string>('');
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [errors, setErrors] = useState<FormErrors>({});
 
@@ -40,6 +41,15 @@ export default function ContactForm() {
       setFormData(prev => ({ ...prev, service: serviceParam }));
     }
   }, [searchParams]);
+
+  const serviceOptions = [
+    { value: '', label: 'General Enquiry' },
+    { value: 'social-media-management', label: 'Social Media Management' },
+    { value: 'digital-marketing', label: 'Digital Marketing' },
+    { value: 'seo-keyword-optimization', label: 'SEO and Keyword Optimization' },
+    { value: 'ai-content-creation', label: 'AI-Powered Content Creation' },
+    { value: 'website-development', label: 'Website Development' },
+  ];
 
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
@@ -97,6 +107,11 @@ export default function ContactForm() {
     setIsLoading(true);
     setSubmitError(null);
 
+    const selectedServiceLabel =
+      serviceOptions.find(opt => opt.value === formData.service)?.label ||
+      'General Enquiry';
+
+    // 1. Save enquiry to Supabase database
     const { error } = await supabase.from('enquiries').insert([
       {
         full_name: formData.fullName.trim(),
@@ -117,10 +132,30 @@ export default function ContactForm() {
       return;
     }
 
+    // 2. Build pre-formatted WhatsApp message to +91 87628 33812
+    const whatsappText = [
+      `*New Enquiry — DigiHigh Solutions*`,
+      `*Name:* ${formData.fullName.trim()}`,
+      `*Phone:* ${formData.phone.trim()}`,
+      `*Email:* ${formData.email.trim()}`,
+      `*Service:* ${selectedServiceLabel}`,
+      `*Message:* ${formData.message.trim()}`,
+    ].join('\n');
+
+    const url = `https://wa.me{encodeURIComponent(
+      whatsappText
+    )}`;
+
+    setWhatsappRedirectUrl(url);
     setIsSubmitted(true);
 
+    // 3. Automatically open WhatsApp in a new tab
+    window.open(url, '_blank', 'noopener,noreferrer');
+
+    // Reset form fields after 8 seconds
     setTimeout(() => {
       setIsSubmitted(false);
+      setWhatsappRedirectUrl('');
       setFormData({
         fullName: '',
         email: '',
@@ -128,17 +163,8 @@ export default function ContactForm() {
         service: searchParams.get('service') || '',
         message: '',
       });
-    }, 5000);
+    }, 8000);
   };
-
-  const serviceOptions = [
-    { value: '', label: 'General Enquiry' },
-    { value: 'social-media-management', label: 'Social Media Management' },
-    { value: 'digital-marketing', label: 'Digital Marketing' },
-    { value: 'seo-keyword-optimization', label: 'SEO and Keyword Optimization' },
-    { value: 'ai-content-creation', label: 'AI-Powered Content Creation' },
-    { value: 'website-development', label: 'Website Development' },
-  ];
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
@@ -149,8 +175,20 @@ export default function ContactForm() {
       )}
 
       {isSubmitted && (
-        <div className="p-4 rounded-lg bg-green-50 border border-green-200 text-green-800 text-sm font-medium">
-          Thank you! Your enquiry has been received. Our team will get back to you within 24 hours.
+        <div className="p-4 rounded-lg bg-green-50 border border-green-200 text-green-800 text-sm space-y-3">
+          <p className="font-medium">
+            Thank you! Your enquiry has been saved and we are opening WhatsApp so you can send it directly to our team.
+          </p>
+          {whatsappRedirectUrl && (
+            <a
+              href={whatsappRedirectUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center px-4 py-2 rounded-lg bg-green-600 text-white font-semibold hover:bg-green-700 transition-colors"
+            >
+              Send on WhatsApp Now →
+            </a>
+          )}
         </div>
       )}
 
@@ -266,21 +304,3 @@ export default function ContactForm() {
       {/* Submit Button */}
       <button
         type="submit"
-        disabled={isLoading || isSubmitted}
-        className={`w-full py-4 px-6 rounded-lg font-semibold text-white transition-all duration-300 ${
-          isLoading
-            ? 'bg-gray-400 cursor-not-allowed'
-            : isSubmitted
-            ? 'bg-green-600'
-            : 'bg-gradient-to-r from-blue-600 to-purple-600 hover:shadow-lg hover:scale-105'
-        }`}
-      >
-        {isLoading
-          ? 'Sending Message...'
-          : isSubmitted
-          ? 'Message Sent Successfully!'
-          : 'Send Message'}
-      </button>
-    </form>
-  );
-}
