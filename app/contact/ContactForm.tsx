@@ -23,7 +23,6 @@ export default function ContactForm() {
   const searchParams = useSearchParams();
   const [isLoading, setIsLoading] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [whatsappRedirectUrl, setWhatsappRedirectUrl] = useState<string>('');
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [errors, setErrors] = useState<FormErrors>({});
 
@@ -127,24 +126,37 @@ export default function ContactForm() {
       return;
     }
 
-    const encodedLines = [
-      encodeURIComponent('*New Enquiry - DigiHigh Solutions*'),
-      encodeURIComponent(`*Name:* ${formData.fullName.trim()}`),
-      encodeURIComponent(`*Phone:* ${formData.phone.trim()}`),
-      encodeURIComponent(`*Email:* ${formData.email.trim()}`),
-      encodeURIComponent(`*Service:* ${selectedServiceLabel}`),
-      encodeURIComponent(`*Message:* ${formData.message.trim() || 'Quick callback / enquiry'}`),
-    ];
+    try {
+      const digits = formData.phone.replace(/[^0-9]/g, '');
+      const waPhone = digits.length === 10 ? `91${digits}` : digits;
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY,
+          subject: `New DigiHigh Lead: ${formData.fullName.trim()} (${selectedServiceLabel})`,
+          from_name: 'DigiHigh Solutions Website',
+          name: formData.fullName.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          service: selectedServiceLabel,
+          message: formData.message.trim() || 'No additional message provided',
+          whatsapp_reply_link: `https://wa.me/${waPhone}`,
+        }),
+      });
+      const result = await response.json();
+      console.log('Web3Forms response:', result);
+    } catch (err) {
+      console.error('Web3Forms error:', err);
+    }
 
-    const url = `https://wa.me{encodedLines.join('%0A')}`;
-
-    setWhatsappRedirectUrl(url);
     setIsSubmitted(true);
-    window.open(url, '_blank', 'noopener,noreferrer');
 
     setTimeout(() => {
       setIsSubmitted(false);
-      setWhatsappRedirectUrl('');
       setFormData({
         fullName: '',
         email: '',
@@ -164,20 +176,8 @@ export default function ContactForm() {
       )}
 
       {isSubmitted && (
-        <div className="p-4 rounded-lg bg-green-50 border border-green-200 text-green-800 text-sm space-y-3">
-          <p className="font-medium">
-            Thank you! Your enquiry has been saved and we are opening WhatsApp so you can send it directly to our team.
-          </p>
-          {whatsappRedirectUrl && (
-            <a
-              href={whatsappRedirectUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center px-4 py-2 rounded-lg bg-green-600 text-white font-semibold hover:bg-green-700 transition-colors"
-            >
-              Send on WhatsApp Now
-            </a>
-          )}
+        <div className="p-4 rounded-lg bg-green-50 border border-green-200 text-green-800 text-sm font-medium">
+          Thank you! Your enquiry has been received. Our team will get back to you shortly.
         </div>
       )}
 

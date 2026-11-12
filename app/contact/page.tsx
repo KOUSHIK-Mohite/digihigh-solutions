@@ -71,7 +71,7 @@ export default function ContactPage() {
                     <a href="tel:918762833812" className="text-blue-600 hover:text-blue-700 font-medium text-lg">
                       +91 87628 33812
                     </a>
-                    <p className="text-sm text-gray-600 mt-1">Available Mon-Sat, 9 AM - 6 PM IST</p>
+                    <p className="text-sm text-gray-600 mt-1">Available 24/7 (IST)</p>
                   </div>
                 </div>
               </div>
@@ -129,18 +129,10 @@ export default function ContactPage() {
                 <h3 className="text-lg font-semibold text-gray-900 mb-4">Business Hours</h3>
                 <div className="space-y-2 text-gray-600">
                   <div className="flex justify-between">
-                    <span>Monday - Friday</span>
-                    <span className="font-medium">9:00 AM - 6:00 PM</span>
+                    <span>Monday – Sunday</span>
+                    <span className="font-medium text-green-600">24/7 (Open All Days)</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span>Saturday</span>
-                    <span className="font-medium">10:00 AM - 4:00 PM</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Sunday</span>
-                    <span className="font-medium text-red-600">Closed</span>
-                  </div>
-                  <p className="text-sm text-gray-500 mt-4">* All times are in Indian Standard Time (IST)</p>
+                  <p className="text-sm text-gray-500 mt-4">* All times are in Indian Standard Time (IST) — Our team is available 24/7 for client support and inquiries.</p>
                 </div>
               </div>
             </div>
