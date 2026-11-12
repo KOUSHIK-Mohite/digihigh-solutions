@@ -111,7 +111,6 @@ export default function ContactForm() {
       serviceOptions.find(opt => opt.value === formData.service)?.label ||
       'General Enquiry';
 
-    // 1. Save enquiry to Supabase database
     const { error } = await supabase.from('enquiries').insert([
       {
         full_name: formData.fullName.trim(),
@@ -132,27 +131,21 @@ export default function ContactForm() {
       return;
     }
 
-    // 2. Build pre-formatted WhatsApp message to +91 87628 33812
-    const whatsappText = [
-      `*New Enquiry — DigiHigh Solutions*`,
-      `*Name:* ${formData.fullName.trim()}`,
-      `*Phone:* ${formData.phone.trim()}`,
-      `*Email:* ${formData.email.trim()}`,
-      `*Service:* ${selectedServiceLabel}`,
-      `*Message:* ${formData.message.trim()}`,
-    ].join('\n');
+    const encodedLines = [
+      encodeURIComponent('*New Enquiry - DigiHigh Solutions*'),
+      encodeURIComponent(`*Name:* ${formData.fullName.trim()}`),
+      encodeURIComponent(`*Phone:* ${formData.phone.trim()}`),
+      encodeURIComponent(`*Email:* ${formData.email.trim()}`),
+      encodeURIComponent(`*Service:* ${selectedServiceLabel}`),
+      encodeURIComponent(`*Message:* ${formData.message.trim()}`),
+    ];
 
-    const url = `https://wa.me{encodeURIComponent(
-      whatsappText
-    )}`;
+    const url = `https://wa.me{encodedLines.join('%0A')}`;
 
     setWhatsappRedirectUrl(url);
     setIsSubmitted(true);
-
-    // 3. Automatically open WhatsApp in a new tab
     window.open(url, '_blank', 'noopener,noreferrer');
 
-    // Reset form fields after 8 seconds
     setTimeout(() => {
       setIsSubmitted(false);
       setWhatsappRedirectUrl('');
@@ -186,13 +179,12 @@ export default function ContactForm() {
               rel="noopener noreferrer"
               className="inline-flex items-center px-4 py-2 rounded-lg bg-green-600 text-white font-semibold hover:bg-green-700 transition-colors"
             >
-              Send on WhatsApp Now →
+              Send on WhatsApp Now
             </a>
           )}
         </div>
       )}
 
-      {/* Full Name */}
       <div>
         <label htmlFor="fullName" className="block text-sm font-semibold text-gray-700 mb-2">
           Full Name *
@@ -214,7 +206,6 @@ export default function ContactForm() {
         )}
       </div>
 
-      {/* Email */}
       <div>
         <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
           Email Address *
@@ -236,7 +227,6 @@ export default function ContactForm() {
         )}
       </div>
 
-      {/* Phone */}
       <div>
         <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 mb-2">
           Phone Number *
@@ -258,7 +248,6 @@ export default function ContactForm() {
         )}
       </div>
 
-      {/* Service */}
       <div>
         <label htmlFor="service" className="block text-sm font-semibold text-gray-700 mb-2">
           Service Interested In
@@ -279,7 +268,6 @@ export default function ContactForm() {
         </select>
       </div>
 
-      {/* Message */}
       <div>
         <label htmlFor="message" className="block text-sm font-semibold text-gray-700 mb-2">
           Project Message *
@@ -301,6 +289,23 @@ export default function ContactForm() {
         )}
       </div>
 
-      {/* Submit Button */}
       <button
         type="submit"
+        disabled={isLoading || isSubmitted}
+        className={`w-full py-4 px-6 rounded-lg font-semibold text-white transition-all duration-300 ${
+          isLoading
+            ? 'bg-gray-400 cursor-not-allowed'
+            : isSubmitted
+            ? 'bg-green-600'
+            : 'bg-gradient-to-r from-blue-600 to-purple-600 hover:shadow-lg hover:scale-105'
+        }`}
+      >
+        {isLoading
+          ? 'Sending Message...'
+          : isSubmitted
+          ? 'Message Sent Successfully!'
+          : 'Send Message'}
+      </button>
+    </form>
+  );
+}
