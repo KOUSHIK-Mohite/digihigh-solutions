@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import HeroMarketingBackdrop from './HeroMarketingBackdrop';
 
@@ -97,20 +98,24 @@ export default function Hero() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white bg-[#111111] hover:bg-[#E85D3F] rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300"
-            >
-              <span>START YOUR PROJECT &rarr;</span>
-            </Link>
+            <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white bg-[#111111] hover:bg-[#E85D3F] rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto"
+              >
+                <span>START YOUR PROJECT &rarr;</span>
+              </Link>
+            </motion.div>
 
-            <a
-              href="#services"
-              onClick={scrollToServices}
-              className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-[#111111] bg-white/90 backdrop-blur-md hover:bg-[#FAF9F6] border border-[#E4E4E7] rounded-2xl shadow-sm transition-all duration-300 cursor-pointer"
-            >
-              EXPLORE SERVICES &darr;
-            </a>
+            <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
+              <a
+                href="#services"
+                onClick={scrollToServices}
+                className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-[#111111] bg-white/90 backdrop-blur-md hover:bg-[#FAF9F6] border border-[#E4E4E7] rounded-2xl shadow-sm transition-all duration-300 cursor-pointer w-full sm:w-auto"
+              >
+                EXPLORE SERVICES &darr;
+              </a>
+            </motion.div>
           </div>
 
           {/* Bottom 3-Column Authentic Trust Strip */}
@@ -136,28 +141,33 @@ export default function Hero() {
             [ EXPLORE OUR 5 CORE PILLARS ]
           </p>
           {heroServices.map((service) => (
-            <Link
+            <motion.div
               key={service.slug}
-              href={`/services/${service.slug}`}
-              className="group block bg-white/95 backdrop-blur-md border border-[#E4E4E7] rounded-2xl p-4 shadow-sm hover:border-[#111111] hover:shadow-md transition-all duration-300 hover:-translate-y-0.5"
+              whileHover={{ y: -3, scale: 1.01 }}
+              whileTap={{ scale: 0.98 }}
             >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-3.5">
-                  <span className="w-9 h-9 rounded-xl bg-[#FAF9F6] text-[#E85D3F] flex items-center justify-center font-bold font-mono text-xs border border-[#E4E4E7] group-hover:bg-[#111111] group-hover:text-white transition-colors">
-                    {service.number}
-                  </span>
-                  <div>
-                    <h3 className="text-sm font-bold text-[#111111] group-hover:text-[#E85D3F] transition-colors">
-                      {service.title}
-                    </h3>
-                    <p className="text-[11px] text-[#52525B] font-light mt-0.5">{service.desc}</p>
+              <Link
+                href={`/services/${service.slug}`}
+                className="group block bg-white/95 backdrop-blur-md border border-[#E4E4E7] rounded-2xl p-4 shadow-sm hover:border-[#111111] hover:shadow-md transition-all duration-300"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-3.5">
+                    <span className="w-9 h-9 rounded-xl bg-[#FAF9F6] text-[#E85D3F] flex items-center justify-center font-bold font-mono text-xs border border-[#E4E4E7] group-hover:bg-[#111111] group-hover:text-white transition-colors">
+                      {service.number}
+                    </span>
+                    <div>
+                      <h3 className="text-sm font-bold text-[#111111] group-hover:text-[#E85D3F] transition-colors">
+                        {service.title}
+                      </h3>
+                      <p className="text-[11px] text-[#52525B] font-light mt-0.5">{service.desc}</p>
+                    </div>
                   </div>
+                  <span className="text-slate-400 group-hover:text-[#E85D3F] group-hover:translate-x-1 transition-all text-sm font-mono font-bold pr-1">
+                    &rarr;
+                  </span>
                 </div>
-                <span className="text-slate-400 group-hover:text-[#E85D3F] group-hover:translate-x-1 transition-all text-sm font-mono font-bold pr-1">
-                  &rarr;
-                </span>
-              </div>
-            </Link>
+              </Link>
+            </motion.div>
           ))}
         </div>
       </div>

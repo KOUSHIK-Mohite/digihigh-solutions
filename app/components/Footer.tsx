@@ -1,8 +1,22 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export default function Footer() {
+  const pathname = usePathname();
+  const isHomePage = pathname === '/';
+
+  const handleQuickLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+    if (isHomePage) {
+      e.preventDefault();
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
+
   return (
     <footer className="bg-white text-slate-700 py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-200 w-full max-w-full overflow-hidden">
       <div className="max-w-7xl mx-auto w-full">
@@ -20,19 +34,31 @@ export default function Footer() {
             <h4 className="text-sm font-semibold uppercase tracking-widest text-[#0F172A] mb-4 font-mono">Quick Links</h4>
             <ul className="space-y-3 text-sm">
               <li>
-                <button onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })} className="hover:text-[#2563EB] transition-colors cursor-pointer">
+                <Link
+                  href="/services"
+                  onClick={(e) => handleQuickLinkClick(e, 'services')}
+                  className="hover:text-[#2563EB] transition-colors cursor-pointer"
+                >
                   Services
-                </button>
+                </Link>
               </li>
               <li>
-                <button onClick={() => document.getElementById('why-us')?.scrollIntoView({ behavior: 'smooth' })} className="hover:text-[#2563EB] transition-colors cursor-pointer">
+                <Link
+                  href="/#why-us"
+                  onClick={(e) => handleQuickLinkClick(e, 'why-us')}
+                  className="hover:text-[#2563EB] transition-colors cursor-pointer"
+                >
                   Why Us
-                </button>
+                </Link>
               </li>
               <li>
-                <button onClick={() => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' })} className="hover:text-[#2563EB] transition-colors cursor-pointer">
+                <Link
+                  href="/#our-work"
+                  onClick={(e) => handleQuickLinkClick(e, 'our-work')}
+                  className="hover:text-[#2563EB] transition-colors cursor-pointer"
+                >
                   Our Work
-                </button>
+                </Link>
               </li>
               <li>
                 <Link href="/contact" className="hover:text-[#2563EB] transition-colors">

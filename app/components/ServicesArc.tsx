@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -110,8 +111,10 @@ export default function ServicesArc() {
         {/* Oversized Editorial Services Index List */}
         <div ref={listRef} className="space-y-6">
           {services.map((service) => (
-            <div
+            <motion.div
               key={service.slug}
+              whileHover={{ y: -4 }}
+              whileTap={{ scale: 0.98 }}
               className="group relative bg-white border border-[#E4E4E7] rounded-3xl p-8 sm:p-10 shadow-sm hover:border-[#111111] transition-all duration-300 hover:shadow-md"
             >
               <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
@@ -148,7 +151,7 @@ export default function ServicesArc() {
                   </Link>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

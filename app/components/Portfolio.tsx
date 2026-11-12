@@ -1,3 +1,7 @@
+'use client';
+
+import { motion } from 'framer-motion';
+
 const projects = [
   {
     category: 'E-Commerce',
@@ -33,9 +37,16 @@ const projects = [
 
 export default function Portfolio() {
   return (
-    <section id="portfolio" className="py-32 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC] text-[#0F172A] relative w-full max-w-full overflow-hidden border-t border-slate-200">
+    <section id="our-work" className="py-32 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC] text-[#0F172A] relative w-full max-w-full overflow-hidden border-t border-slate-200 scroll-mt-24">
+      <div id="portfolio" className="absolute top-0" />
       <div className="max-w-7xl mx-auto relative z-10 w-full">
-        <div className="text-center max-w-3xl mx-auto mb-20">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-3xl mx-auto mb-20"
+        >
           <span className="text-xs uppercase tracking-widest text-[#2563EB] font-mono mb-3 block font-bold">
             [ FEATURED CASE STUDIES ]
           </span>
@@ -48,13 +59,19 @@ export default function Portfolio() {
           <p className="text-xs text-slate-400 italic">
             * Domain expertise categories across diverse industries
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, index) => (
-            <div
+            <motion.div
               key={index}
-              className="group relative bg-white/95 backdrop-blur-md border border-slate-200 rounded-3xl p-8 hover:border-slate-400 transition-all duration-300 shadow-sm flex flex-col justify-between"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              whileHover={{ y: -4 }}
+              whileTap={{ scale: 0.98 }}
+              className="group relative bg-white/95 backdrop-blur-md border border-slate-200 rounded-3xl p-8 hover:border-slate-400 transition-all duration-300 shadow-sm flex flex-col justify-between cursor-pointer"
             >
               <div>
                 <span className="inline-block text-xs font-mono font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full bg-blue-50 text-[#2563EB] border border-blue-100 mb-6">
@@ -67,7 +84,7 @@ export default function Portfolio() {
                   {project.description}
                 </p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
