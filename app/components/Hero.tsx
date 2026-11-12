@@ -5,39 +5,8 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import HeroMarketingBackdrop from './HeroMarketingBackdrop';
-
-const heroServices = [
-  {
-    number: '01',
-    slug: 'social-media-management',
-    title: 'Social Media Management',
-    desc: 'Communities, growth & engaging campaigns',
-  },
-  {
-    number: '02',
-    slug: 'digital-marketing',
-    title: 'Digital Marketing & Ads',
-    desc: 'Performance marketing & high-ROI paid ads',
-  },
-  {
-    number: '03',
-    slug: 'seo-keyword-optimization',
-    title: 'SEO & Keyword Optimization',
-    desc: 'Organic search rankings & technical audits',
-  },
-  {
-    number: '04',
-    slug: 'ai-content-creation',
-    title: 'AI-Powered Content Creation',
-    desc: 'Generative AI workflows & visual media',
-  },
-  {
-    number: '05',
-    slug: 'website-development',
-    title: 'Website Development',
-    desc: 'Lightning-fast, conversion-optimized Next.js apps',
-  },
-];
+import Hero3DPhone from './Hero3DPhone';
+import MagneticButton from './MagneticButton';
 
 export default function Hero() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -52,9 +21,9 @@ export default function Hero() {
         { y: 0, opacity: 1, duration: 1.0, stagger: 0.1, ease: 'power3.out' }
       );
       gsap.fromTo(
-        rightColRef.current.children,
+        rightColRef.current,
         { x: 40, opacity: 0 },
-        { x: 0, opacity: 1, duration: 1.2, stagger: 0.1, ease: 'power3.out', delay: 0.2 }
+        { x: 0, opacity: 1, duration: 1.2, ease: 'power3.out', delay: 0.2 }
       );
     }
   }, []);
@@ -76,9 +45,12 @@ export default function Hero() {
     >
       <HeroMarketingBackdrop />
 
+      {/* Subtle Gen-Z Film-Grain Texture Overlay */}
+      <div className="absolute inset-0 bg-[radial-gradient(#111111_1.2px,transparent_1.2px)] [background-size:24px_24px] opacity-[0.035] pointer-events-none z-1" />
+
       <div className="max-w-7xl mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center my-auto">
-        {/* Left Column */}
-        <div ref={leftColRef} className="lg:col-span-7 space-y-8">
+        {/* Left Column: Bold Editorial Copy (lg:col-span-6) */}
+        <div ref={leftColRef} className="lg:col-span-6 space-y-8">
           <div className="inline-flex items-center space-x-3 px-4 py-2 rounded-full bg-white/90 backdrop-blur-md border border-[#E4E4E7] shadow-sm">
             <span className="w-2.5 h-2.5 rounded-full bg-[#E85D3F] animate-pulse" />
             <span className="text-xs font-mono uppercase tracking-widest text-[#111111] font-bold">
@@ -98,14 +70,16 @@ export default function Hero() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-            <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white bg-[#111111] hover:bg-[#E85D3F] rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto"
-              >
-                <span>START YOUR PROJECT &rarr;</span>
-              </Link>
-            </motion.div>
+            <MagneticButton className="w-full sm:w-auto">
+              <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white bg-[#111111] hover:bg-[#E85D3F] rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto"
+                >
+                  <span>START YOUR PROJECT &rarr;</span>
+                </Link>
+              </motion.div>
+            </MagneticButton>
 
             <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
               <a
@@ -135,40 +109,9 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right Column: All 5 Clickable Services Stack */}
-        <div ref={rightColRef} className="lg:col-span-5 space-y-3">
-          <p className="text-xs uppercase tracking-widest text-[#E85D3F] font-mono font-bold mb-2">
-            [ EXPLORE OUR 5 CORE PILLARS ]
-          </p>
-          {heroServices.map((service) => (
-            <motion.div
-              key={service.slug}
-              whileHover={{ y: -3, scale: 1.01 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              <Link
-                href={`/services/${service.slug}`}
-                className="group block bg-white/95 backdrop-blur-md border border-[#E4E4E7] rounded-2xl p-4 shadow-sm hover:border-[#111111] hover:shadow-md transition-all duration-300"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-3.5">
-                    <span className="w-9 h-9 rounded-xl bg-[#FAF9F6] text-[#E85D3F] flex items-center justify-center font-bold font-mono text-xs border border-[#E4E4E7] group-hover:bg-[#111111] group-hover:text-white transition-colors">
-                      {service.number}
-                    </span>
-                    <div>
-                      <h3 className="text-sm font-bold text-[#111111] group-hover:text-[#E85D3F] transition-colors">
-                        {service.title}
-                      </h3>
-                      <p className="text-[11px] text-[#52525B] font-light mt-0.5">{service.desc}</p>
-                    </div>
-                  </div>
-                  <span className="text-slate-400 group-hover:text-[#E85D3F] group-hover:translate-x-1 transition-all text-sm font-mono font-bold pr-1">
-                    &rarr;
-                  </span>
-                </div>
-              </Link>
-            </motion.div>
-          ))}
+        {/* Right Column: Interactive 3D Smartphone & Social Burst Stage (lg:col-span-6) */}
+        <div ref={rightColRef} className="lg:col-span-6">
+          <Hero3DPhone />
         </div>
       </div>
     </section>

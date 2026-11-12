@@ -1,168 +1,234 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import * as THREE from 'three';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useInView } from 'framer-motion';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function HeroMarketingBackdrop() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const watermarkRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { amount: 0.1 });
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+    const container = containerRef.current;
+    if (!container) return;
 
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    // Scene setup
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(
+      45,
+      container.clientWidth / container.clientHeight,
+      0.1,
+      1000
+    );
+    camera.position.set(0, 0, 7);
 
-    let animationFrameId: number;
-    let width = (canvas.width = canvas.offsetWidth);
-    let height = (canvas.height = canvas.offsetHeight);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.2;
+    container.appendChild(renderer.domElement);
 
-    const handleResize = () => {
-      if (!canvas) return;
-      width = canvas.width = canvas.offsetWidth;
-      height = canvas.height = canvas.offsetHeight;
-    };
+    // Lighting
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
+    scene.add(ambientLight);
 
-    window.addEventListener('resize', handleResize);
+    const directionalLight = new THREE.DirectionalLight(0xffedd5, 2.5);
+    directionalLight.position.set(5, 5, 5);
+    scene.add(directionalLight);
 
-    // Mouse tracking for interactive proximity glow
-    let mouseX = width / 2;
-    let mouseY = height / 2;
-    let targetMouseX = width / 2;
-    let targetMouseY = height / 2;
+    const pointLight1 = new THREE.PointLight(0xfda4af, 3, 10);
+    pointLight1.position.set(-3, 2, 2);
+    scene.add(pointLight1);
+
+    const pointLight2 = new THREE.PointLight(0xfdba74, 3, 10);
+    pointLight2.position.set(3, -2, 2);
+    scene.add(pointLight2);
+
+    // Liquid Glass Wave Mesh
+    const geometry = new THREE.PlaneGeometry(12, 12, 48, 48);
+
+    const material = new THREE.MeshPhysicalMaterial({
+      color: 0xfffbf5,
+      roughness: 0.18,
+      metalness: 0.05,
+      transmission: 0.65,
+      thickness: 1.5,
+      ior: 1.45,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.1,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.85,
+    });
+
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.rotation.x = -Math.PI / 4;
+    mesh.position.y = -0.5;
+    scene.add(mesh);
+
+    const positionAttribute = geometry.attributes.position;
+    const vertexCount = positionAttribute.count;
+    const initialZ = new Float32Array(vertexCount);
+    for (let i = 0; i < vertexCount; i++) {
+      initialZ[i] = positionAttribute.getZ(i);
+    }
+
+    // Floating ambient particles
+    const particleCount = 60;
+    const particleGeometry = new THREE.BufferGeometry();
+    const particlePositions = new Float32Array(particleCount * 3);
+    const particleColors = new Float32Array(particleCount * 3);
+
+    const color1 = new THREE.Color(0xe85d3f);
+    const color2 = new THREE.Color(0xfdba74);
+    const color3 = new THREE.Color(0xffffff);
+
+    for (let i = 0; i < particleCount; i++) {
+      particlePositions[i * 3] = (Math.random() - 0.5) * 12;
+      particlePositions[i * 3 + 1] = (Math.random() - 0.5) * 8;
+      particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 5;
+
+      const mixCol = Math.random();
+      const col = mixCol > 0.6 ? color1 : mixCol > 0.3 ? color2 : color3;
+      particleColors[i * 3] = col.r;
+      particleColors[i * 3 + 1] = col.g;
+      particleColors[i * 3 + 2] = col.b;
+    }
+
+    particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+    particleGeometry.setAttribute('color', new THREE.BufferAttribute(particleColors, 3));
+
+    const particleMaterial = new THREE.PointsMaterial({
+      size: 0.06,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.7,
+      blending: THREE.AdditiveBlending,
+    });
+
+    const particleSystem = new THREE.Points(particleGeometry, particleMaterial);
+    scene.add(particleSystem);
+
+    let mouseX = 0;
+    let mouseY = 0;
+    let targetMouseX = 0;
+    let targetMouseY = 0;
 
     const handleMouseMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      targetMouseX = e.clientX - rect.left;
-      targetMouseY = e.clientY - rect.top;
+      targetMouseX = (e.clientX / window.innerWidth) * 2 - 1;
+      targetMouseY = -(e.clientY / window.innerHeight) * 2 + 1;
     };
-
     window.addEventListener('mousemove', handleMouseMove);
 
-    // Particles / data signals traveling along campaign pathways
-    const particleCount = 45;
-    const particles = Array.from({ length: particleCount }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.8 + 0.4,
-      vy: (Math.random() - 0.5) * 0.6 - 0.2,
-      radius: Math.random() * 2 + 1.2,
-      color: Math.random() > 0.4 ? '#E85D3F' : '#D97706',
-      alpha: Math.random() * 0.5 + 0.3,
-    }));
+    const resizeObserver = new ResizeObserver((entries) => {
+      for (let entry of entries) {
+        const width = entry.contentRect.width;
+        const height = entry.contentRect.height;
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(width, height);
+      }
+    });
+    resizeObserver.observe(container);
 
-    let time = 0;
+    const st = ScrollTrigger.create({
+      trigger: container,
+      start: 'top top',
+      end: 'bottom top',
+      scrub: 1.2,
+      onUpdate: (self) => {
+        const progress = self.progress;
+        camera.position.z = 7 - progress * 2.2;
+        camera.position.y = progress * 0.8;
+        mesh.rotation.z = progress * 0.35;
 
-    const render = () => {
-      time += 0.015;
+        if (watermarkRef.current) {
+          watermarkRef.current.style.transform = `translateX(${progress * -180}px)`;
+        }
+      },
+    });
+
+    let animationFrameId: number;
+    const clock = new THREE.Clock();
+
+    const animate = () => {
+      animationFrameId = requestAnimationFrame(animate);
+
+      // Skip render workload entirely when scrolled out of view for 0fps idle CPU usage
+      if (!isInView) return;
+
+      const elapsedTime = clock.getElapsedTime();
+
       mouseX += (targetMouseX - mouseX) * 0.05;
       mouseY += (targetMouseY - mouseY) * 0.05;
 
-      ctx.clearRect(0, 0, width, height);
+      scene.rotation.y = mouseX * 0.15;
+      scene.rotation.x = -mouseY * 0.15;
 
-      // Draw subtle fine architectural grid lines
-      ctx.strokeStyle = 'rgba(17, 17, 17, 0.04)';
-      ctx.lineWidth = 1;
-      const gridSize = 45;
-      for (let x = 0; x < width; x += gridSize) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, height);
-        ctx.stroke();
+      const posAttr = geometry.attributes.position;
+      for (let i = 0; i < vertexCount; i++) {
+        const x = posAttr.getX(i);
+        const y = posAttr.getY(i);
+        const z = initialZ[i] + Math.sin(x * 0.6 + elapsedTime * 1.5) * 0.25 + Math.cos(y * 0.6 + elapsedTime * 1.2) * 0.25;
+        posAttr.setZ(i, z);
       }
-      for (let y = 0; y < height; y += gridSize) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(width, y);
-        ctx.stroke();
+      posAttr.needsUpdate = true;
+
+      const pPos = particleGeometry.attributes.position as THREE.BufferAttribute;
+      for (let i = 0; i < particleCount; i++) {
+        let py = pPos.getY(i);
+        py += 0.003;
+        if (py > 4) py = -4;
+        pPos.setY(i, py);
       }
+      pPos.needsUpdate = true;
 
-      // Draw interactive mouse proximity glow
-      const gradient = ctx.createRadialGradient(mouseX, mouseY, 0, mouseX, mouseY, 350);
-      gradient.addColorStop(0, 'rgba(232, 93, 63, 0.08)');
-      gradient.addColorStop(0.5, 'rgba(217, 119, 6, 0.04)');
-      gradient.addColorStop(1, 'transparent');
-      ctx.fillStyle = gradient;
-      ctx.fillRect(0, 0, width, height);
-
-      // Draw smooth rising growth curve waves
-      ctx.beginPath();
-      ctx.moveTo(0, height * 0.7);
-      for (let x = 0; x < width; x += 10) {
-        const y = height * 0.65 + Math.sin(x * 0.003 + time) * 45 + Math.cos(x * 0.007 - time * 0.5) * 20;
-        ctx.lineTo(x, y);
-      }
-      ctx.lineTo(width, height);
-      ctx.lineTo(0, height);
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(232, 93, 63, 0.025)';
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.moveTo(0, height * 0.75);
-      for (let x = 0; x < width; x += 10) {
-        const y = height * 0.7 + Math.cos(x * 0.004 - time * 0.8) * 35 + Math.sin(x * 0.002 + time * 0.4) * 25;
-        ctx.lineTo(x, y);
-      }
-      ctx.lineTo(width, height);
-      ctx.lineTo(0, height);
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(217, 119, 6, 0.02)';
-      ctx.fill();
-
-      // Update and draw data signal particles
-      particles.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (p.x < 0) p.x = width;
-        if (p.x > width) p.x = 0;
-        if (p.y < 0) p.y = height;
-        if (p.y > height) p.y = 0;
-
-        // Connect nearby particles with faint data lines
-        particles.forEach((other) => {
-          const dx = p.x - other.x;
-          const dy = p.y - other.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(other.x, other.y);
-            ctx.strokeStyle = `rgba(232, 93, 63, ${0.12 * (1 - dist / 120)})`;
-            ctx.lineWidth = 0.75;
-            ctx.stroke();
-          }
-        });
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = p.alpha;
-        ctx.fill();
-        ctx.globalAlpha = 1.0;
-      });
-
-      animationFrameId = requestAnimationFrame(render);
+      renderer.render(scene, camera);
     };
 
-    render();
+    animate();
 
     return () => {
-      window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
+      resizeObserver.disconnect();
+      st.kill();
       cancelAnimationFrame(animationFrameId);
+
+      geometry.dispose();
+      material.dispose();
+      particleGeometry.dispose();
+      particleMaterial.dispose();
+      renderer.dispose();
+
+      if (container.contains(renderer.domElement)) {
+        container.removeChild(renderer.domElement);
+      }
     };
-  }, []);
+  }, [isInView]);
 
   return (
-    <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-0">
-      {/* Sunlit Aurora Gradient Mesh Base */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#FAF9F6] via-[#FFF6F0] to-[#F3F0EA]" />
-      <div className="absolute -top-32 left-1/4 w-[600px] h-[600px] bg-[#FDE6D8]/60 blur-[140px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#FEF3C7]/60 blur-[150px] rounded-full pointer-events-none" />
+    <div ref={containerRef} className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-0">
+      {/* Layer 1 — Architectural Studio Grid & Sunlit Aura */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#FAF9F6] via-[#FFF8F3] to-[#F4F1EA] opacity-90" />
+      <div className="absolute inset-0 bg-[radial-gradient(#111111_1px,transparent_1px)] [background-size:32px_32px] opacity-40" />
+      <div className="absolute -top-32 left-1/4 w-[600px] h-[600px] bg-[#FDE6D8]/60 blur-[60px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#FEF3C7]/60 blur-[60px] rounded-full pointer-events-none" />
 
-      {/* Retina HTML5 Canvas Digital Marketing Signal Animation */}
-      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
+      {/* Layer 2 — Giant Kinetic Editorial Watermark */}
+      <div className="absolute top-1/2 left-0 transform -translate-y-1/2 w-full overflow-hidden whitespace-nowrap pointer-events-none select-none z-0">
+        <div ref={watermarkRef} className="text-[14vw] font-black font-mono tracking-tighter text-stone-900/[0.03] uppercase transition-transform duration-75">
+          DIGITAL &bull; CREATIVE &bull; GROWTH &bull; SOLUTIONS &bull;
+        </div>
+      </div>
+
+      {/* Three.js Canvas Container */}
+      <canvas className="absolute inset-0 w-full h-full pointer-events-none" />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
+import MagneticButton from './MagneticButton';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -100,14 +101,16 @@ export default function Navbar() {
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#E85D3F] transition-all duration-300 group-hover:w-full" />
               </Link>
 
-              <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center px-7 py-3 rounded-full text-sm font-bold text-white bg-[#111111] hover:bg-[#E85D3F] shadow-md hover:shadow-lg transition-all duration-300"
-                >
-                  GET A QUOTE &rarr;
-                </Link>
-              </motion.div>
+              <MagneticButton>
+                <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center px-7 py-3 rounded-full text-sm font-bold text-white bg-[#111111] hover:bg-[#E85D3F] shadow-md hover:shadow-lg transition-all duration-300"
+                  >
+                    GET A QUOTE &rarr;
+                  </Link>
+                </motion.div>
+              </MagneticButton>
             </div>
 
             <div className="md:hidden">
