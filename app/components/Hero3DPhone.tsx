@@ -2,7 +2,6 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useInView } from 'framer-motion';
 
 const pillars = [
@@ -13,7 +12,7 @@ const pillars = [
     badge: 'Social Reels',
     color: '#E85D3F',
     desc: 'High-engagement community building & viral campaign storytelling.',
-    image: '/image/phone-social.jpg',
+    image: '/images/phone-social.webp',
   },
   {
     id: 'ads',
@@ -22,7 +21,7 @@ const pillars = [
     badge: 'Targeted Ads',
     color: '#F59E0B',
     desc: 'Precision PPC & multi-channel ad funnels for scalable revenue.',
-    image: '/image/phone-ads.jpg',
+    image: '/images/phone-ads.webp',
   },
   {
     id: 'seo',
@@ -31,7 +30,7 @@ const pillars = [
     badge: 'SEO Growth',
     color: '#10B981',
     desc: 'Dominating search rankings and organic high-intent traffic.',
-    image: '/image/phone-seo.jpg',
+    image: '/images/phone-seo.webp',
   },
   {
     id: 'ai',
@@ -40,7 +39,7 @@ const pillars = [
     badge: 'AI Content',
     color: '#7C3AED',
     desc: 'Generative AI copywriting and dynamic visual media workflows.',
-    image: '/image/phone-ai.jpg',
+    image: '/images/phone-ai.webp',
   },
   {
     id: 'web',
@@ -49,7 +48,7 @@ const pillars = [
     badge: 'Next.js Web',
     color: '#0D9488',
     desc: 'Lightning-fast, conversion-optimized Next.js web architectures.',
-    image: '/image/phone-web.jpg',
+    image: '/images/phone-web.webp',
   },
 ] as const;
 
@@ -103,9 +102,11 @@ export default function Hero3DPhone() {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full max-w-[520px] mx-auto py-6 px-2 flex items-center justify-center select-none perspective-[1200px] overflow-visible"
+      style={{
+        perspective: 1000,
+      }}
+      className="w-full flex items-center justify-center py-4 relative"
     >
-      {/* 3D Perspective Stage Container */}
       <motion.div
         style={{
           rotateX,
@@ -154,7 +155,7 @@ export default function Hero3DPhone() {
             </div>
 
             {/* Smartphone 3D Render Image Stage with Crossfade */}
-            <div className="my-1.5 relative w-full h-[220px] sm:h-[235px] rounded-2xl overflow-hidden border border-[#E4E4E7] shadow-inner bg-[#111111]">
+            <div className="my-1.5 relative w-full h-[220px] sm:h-[235px] rounded-2xl overflow-hidden border border-[#E4E4E7] shadow-inner bg-[#FAF9F6]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentPillar.id}
@@ -164,15 +165,12 @@ export default function Hero3DPhone() {
                   transition={{ duration: 0.5, ease: 'easeOut' }}
                   className="absolute inset-0 w-full h-full"
                 >
-                  <Image
+                  <img
                     src={currentPillar.image}
                     alt={currentPillar.title}
-                    fill
-                    sizes="280px"
-                    className="object-cover object-center"
-                    priority
+                    className="w-full h-full object-cover object-center"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/15 pointer-events-none" />
 
                   <div className="absolute bottom-2 left-2 right-2 bg-white/95 p-2 rounded-xl border border-[#E4E4E7] shadow-sm flex items-center justify-between z-30">
                     <div>
@@ -231,15 +229,19 @@ export default function Hero3DPhone() {
                   setActiveIndex(idx);
                 }}
                 onMouseLeave={() => setIsPaused(false)}
-                onClick={() => setActiveIndex(idx)}
-                className={`absolute ${positions[idx]} z-50 bg-white border shadow-xl px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap flex items-center space-x-2 pointer-events-auto cursor-pointer transition-all duration-300 ${
-                  isActive
-                    ? 'border-[#E85D3F] bg-[#FFF5F2] ring-2 ring-[#E85D3F]/20 scale-105'
-                    : 'border-stone-200 text-[#111111] hover:border-[#0D9488]'
-                }`}
+                className={`absolute ${positions[idx]} pointer-events-auto z-50`}
               >
-                <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: p.color }} />
-                <span>{p.badge}</span>
+                <Link
+                  href={`/services/${p.slug}`}
+                  className={`px-3.5 py-2 rounded-2xl border shadow-xl backdrop-blur-md text-xs font-mono font-bold transition-all flex items-center space-x-2 cursor-pointer ${
+                    isActive
+                      ? 'bg-[#111111] text-white border-amber-400 ring-2 ring-amber-400/80 scale-105 shadow-[0_0_20px_rgba(245,158,11,0.4)]'
+                      : 'bg-white/95 text-[#111111] border-stone-200 hover:border-amber-400'
+                  }`}
+                >
+                  <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: p.color }} />
+                  <span className="whitespace-nowrap">{p.badge}</span>
+                </Link>
               </motion.div>
             );
           })}
