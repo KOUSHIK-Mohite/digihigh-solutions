@@ -107,6 +107,48 @@ function BrandCharacter({ isSummit }: { isSummit: boolean }) {
   );
 }
 
+function SleepingMascot() {
+  return (
+    <motion.div
+      animate={{ scaleY: [1, 1.04, 1] }}
+      transition={{ repeat: Infinity, duration: 2.5, ease: 'easeInOut' }}
+      className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 z-40 flex flex-col items-center pointer-events-none"
+    >
+      <motion.div
+        animate={{ y: [0, -8, 0], opacity: [0.3, 1, 0.3] }}
+        transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
+        className="absolute -top-6 text-[11px] font-mono font-bold text-[#78716C] tracking-wider whitespace-nowrap"
+      >
+        Z z z...
+      </motion.div>
+
+      <svg width="40" height="48" viewBox="0 0 40 48" fill="none" xmlns="http://www.w3.org/2000/svg" className="drop-shadow-lg">
+        <defs>
+          <radialGradient id="sleepFace" cx="30%" cy="30%" r="80%">
+            <stop offset="0%" stopColor="#FFEDD5" />
+            <stop offset="100%" stopColor="#FDBA74" />
+          </radialGradient>
+          <linearGradient id="sleepHoodie" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#A8A29E" />
+            <stop offset="100%" stopColor="#78716C" />
+          </linearGradient>
+        </defs>
+
+        <circle cx="20" cy="14" r="10" fill="url(#sleepFace)" />
+        <path d="M11 12C11 8 15 5 20 5C25 5 29 8 29 12C29 14 27 15 27 15C27 15 25 11 20 11C15 11 13 15 13 15C13 15 11 14 11 12Z" fill="#111111" />
+        <path d="M 14 14 Q 16 16 18 14" fill="none" stroke="#111111" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M 22 14 Q 24 16 26 14" fill="none" stroke="#111111" strokeWidth="1.5" strokeLinecap="round" />
+        <circle cx="20" cy="18" r="1" fill="#111111" />
+        <path d="M12 24C12 22 16 21 20 21C24 21 28 22 28 24V36C28 38 24 39 20 39C16 39 12 38 12 36Z" fill="url(#sleepHoodie)" />
+        <path d="M12 27L6 32" stroke="#78716C" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M28 27L34 32" stroke="#78716C" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M16 39L13 44" stroke="#111111" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M24 39L27 44" stroke="#111111" strokeWidth="2.5" strokeLinecap="round" />
+      </svg>
+    </motion.div>
+  );
+}
+
 export default function BrandMetaphorSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { amount: 0.1 });
@@ -128,11 +170,11 @@ export default function BrandMetaphorSection() {
   const currentStage = growthStages[activeStage];
 
   return (
-    <section ref={sectionRef} className="py-32 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6] text-[#111111] relative w-full max-w-full overflow-hidden border-t border-[#E4E4E7]">
+    <section id="metaphor" ref={sectionRef} className="py-12 md:py-16 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6] text-[#111111] relative w-full max-w-full overflow-hidden border-t border-[#E4E4E7] scroll-mt-20">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs uppercase tracking-widest text-[#E85D3F] font-mono mb-3 block font-bold">
-            [ VISUAL STORYTELLING & METAPHOR ]
+        <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-stone-200/90 text-[11px] font-semibold tracking-wider uppercase text-[#E85D3F] whitespace-nowrap shadow-xs mb-3">
+            Visual Storytelling & Metaphor
           </span>
           <h2 className="text-4xl sm:text-6xl font-black tracking-tight text-[#111111] mb-6">
             The difference between <span className="italic font-serif text-[#E85D3F]">standing still</span> and moving forward.
@@ -255,6 +297,7 @@ export default function BrandMetaphorSection() {
                     const isVisible = activeTab === 'without' ? stg.stage === 0 : stg.stage <= activeStage;
                     const isCurrent = activeTab === 'with' && stg.stage === activeStage;
                     const isSummit = stg.stage === 3 && activeTab === 'with' && activeStage === 3;
+                    const isSleeping = activeTab === 'without' && stg.stage === 0;
 
                     return (
                       <div key={stg.stage} className="flex flex-col items-center h-full justify-end relative z-20 w-14 sm:w-16">
@@ -273,6 +316,7 @@ export default function BrandMetaphorSection() {
                           }`}
                         >
                           {isCurrent && <BrandCharacter isSummit={isSummit} />}
+                          {isSleeping && <SleepingMascot />}
 
                           {stg.stage === 3 && activeTab === 'with' && (
                             <motion.div
@@ -318,15 +362,16 @@ export default function BrandMetaphorSection() {
                               : 'bg-white text-stone-600 border border-stone-200 hover:border-stone-400'
                           }`}
                         >
-                          <span>0{stg.stage + 1}</span>
-                          <span className="text-[9px] font-normal truncate max-w-full">{stg.label}</span>
+                          <span>{stg.label}</span>
                         </button>
                       );
                     })}
                   </div>
                 ) : (
-                  <div className="text-center text-xs font-mono text-stone-500 pt-3 border-t border-stone-200">
-                    ⚠️ Static baseline with no active marketing compound layers.
+                  <div className="py-2.5 px-3 rounded-xl bg-amber-50 border border-amber-200 text-center z-10">
+                    <span className="text-[11px] font-mono text-amber-800 font-bold">
+                      ⚠️ Static baseline: No active scaling sequence.
+                    </span>
                   </div>
                 )}
               </div>

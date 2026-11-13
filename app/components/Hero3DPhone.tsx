@@ -127,7 +127,7 @@ export default function Hero3DPhone() {
             {/* Dynamic Island / Notch */}
             <div className="absolute top-3 left-1/2 transform -translate-x-1/2 w-28 h-5 bg-[#111111] rounded-full flex items-center justify-center z-40">
               <span className="w-2 h-2 rounded-full bg-[#E85D3F] animate-pulse mr-2" />
-              <span className="text-[10px] font-mono text-white font-bold tracking-widest">DIGIHIGH.IN</span>
+              <span className="text-[10px] font-mono text-white font-bold tracking-widest">DIGIHIGH</span>
             </div>
 
             {/* Story-Style Progress Indicator Bars */}
@@ -191,7 +191,7 @@ export default function Hero3DPhone() {
             <div className="space-y-1.5 mb-1 z-30">
               <p className="text-[11px] text-[#52525B] font-light text-center px-1">
                 {currentPillar.id === 'social' && 'Viral video storytelling & active community engagement.'}
-                {currentPillar.id === 'ads' && 'Precision audience targeting & high-ROI PPC funnels.'}
+                {currentPillar.id === 'ads' && 'Precision audience targeting & targeted PPC & conversion funnels.'}
                 {currentPillar.id === 'seo' && 'Climbing search rankings & organic high-intent discovery.'}
                 {currentPillar.id === 'ai' && 'Generative prompt-to-content automated workflows.'}
                 {currentPillar.id === 'web' && 'Lightning-fast responsive desktop & mobile Next.js web.'}
