@@ -68,11 +68,11 @@ export default function GrowthTreeSection() {
   const currentStage = treeStages[activeStage];
 
   return (
-    <section ref={sectionRef} className="py-32 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6] text-[#111111] relative w-full max-w-full overflow-hidden border-t border-[#E4E4E7]">
+    <section id="growth" ref={sectionRef} className="py-12 md:py-16 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6] text-[#111111] relative w-full max-w-full overflow-hidden border-t border-[#E4E4E7] scroll-mt-20">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs uppercase tracking-widest text-[#E85D3F] font-mono mb-3 block font-bold">
-            [ ORGANIC & COMPOUNDING GROWTH ]
+        <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-stone-200/90 text-[11px] font-semibold tracking-wider uppercase text-[#E85D3F] whitespace-nowrap shadow-xs mb-3">
+            Organic & Compounding Growth
           </span>
           <h2 className="text-4xl sm:text-6xl font-black tracking-tight text-[#111111] mb-6">
             Nurturing Brands from a <span className="italic font-serif text-[#E85D3F]">Small Sprout</span> to Full Harvest.

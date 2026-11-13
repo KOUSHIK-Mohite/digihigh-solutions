@@ -35,11 +35,11 @@ export default function FaqSection() {
   };
 
   return (
-    <section className="py-32 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6] border-t border-[#E4E4E7]">
+    <section id="faq" className="py-12 md:py-16 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6] border-t border-[#E4E4E7] scroll-mt-20">
       <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-16">
-          <span className="text-xs uppercase tracking-widest text-[#E85D3F] font-mono mb-3 block font-bold">
-            [ FREQUENTLY ASKED QUESTIONS ]
+        <div className="text-center mb-10 md:mb-12">
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-stone-200/90 text-[11px] font-semibold tracking-wider uppercase text-[#E85D3F] whitespace-nowrap shadow-xs mb-3">
+            Frequently Asked Questions
           </span>
           <h2 className="text-4xl sm:text-6xl font-black tracking-tight text-[#111111]">
             Everything you need to <span className="italic font-serif text-[#E85D3F]">know</span>.

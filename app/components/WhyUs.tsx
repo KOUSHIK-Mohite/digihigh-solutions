@@ -19,15 +19,15 @@ export default function WhyUs() {
   return (
     <section
       id="why-us"
-      className="py-32 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6] text-[#111111] relative w-full max-w-full overflow-hidden border-t border-[#E4E4E7] scroll-mt-24"
+      className="py-12 md:py-16 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6] text-[#111111] relative w-full max-w-full overflow-hidden border-t border-[#E4E4E7] scroll-mt-20"
     >
-      <div className="max-w-7xl mx-auto relative z-10 w-full space-y-24">
+      <div className="max-w-7xl mx-auto relative z-10 w-full space-y-16">
         {/* The Story Section */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Sticky Left Header */}
-          <div className="lg:col-span-5 lg:sticky lg:top-32 self-start space-y-4">
-            <span className="text-xs uppercase tracking-widest text-[#E85D3F] font-mono font-bold block">
-              [ THE STORY ]
+          <div className="lg:col-span-5 lg:sticky lg:top-28 self-start space-y-4">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-stone-200/90 text-[11px] font-semibold tracking-wider uppercase text-[#E85D3F] whitespace-nowrap shadow-xs">
+              The Story
             </span>
             <h2 className="text-4xl sm:text-5xl font-black tracking-tight text-[#111111] leading-tight">
               Shaping brands from the inside out.

@@ -2,6 +2,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ServicesArc from './components/ServicesArc';
 import BrandMetaphorSection from './components/BrandMetaphorSection';
+import BrandMakeoverSlider from './components/BrandMakeoverSlider';
 import CorePillarsAccordion from './components/CorePillarsAccordion';
 import GrowthTreeSection from './components/GrowthTreeSection';
 import Philosophy from './components/Philosophy';
@@ -41,6 +42,9 @@ export default function Home() {
             <BrandMetaphorSection />
           </div>
         </div>
+
+        {/* Brand Makeover Slider */}
+        <BrandMakeoverSlider />
 
         {/* Core Pillars with Background Watermark */}
         <div className="relative overflow-hidden">
@@ -100,8 +104,8 @@ export default function Home() {
               />
 
               <div className="relative z-10 space-y-8">
-                <span className="text-xs uppercase tracking-widest text-[#E85D3F] font-mono font-bold block">
-                  [ READY TO MOVE ]
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/25 text-[11px] font-semibold tracking-wider uppercase text-amber-300 whitespace-nowrap shadow-xs mx-auto">
+                  Ready to Move
                 </span>
                 <h2 className="text-4xl sm:text-6xl font-black tracking-tight text-white">
                   Ready to elevate your <span className="italic font-serif text-[#E85D3F]">brand?</span>
