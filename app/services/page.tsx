@@ -6,6 +6,9 @@ import Footer from '@/app/components/Footer';
 export const metadata: Metadata = {
   title: 'All Services - DigiHigh Solutions',
   description: 'Explore our complete suite of digital marketing, social media management, SEO optimization, AI content creation, and custom website development services.',
+  alternates: {
+    canonical: 'https://digihighsolutions.com/services',
+  },
 };
 
 const services = [

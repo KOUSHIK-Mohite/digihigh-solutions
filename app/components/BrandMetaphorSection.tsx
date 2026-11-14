@@ -263,16 +263,16 @@ export default function BrandMetaphorSection() {
                 onMouseLeave={() => setIsPaused(false)}
                 className="h-[390px] sm:h-[420px] rounded-2xl border border-stone-200/80 bg-[#FAF9F6] relative overflow-hidden flex flex-col justify-between p-6 shadow-inner cursor-pointer"
               >
-                <div className="flex justify-between items-center z-10">
-                  <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-white border border-stone-200 text-[#111111] shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-6 z-10">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-stone-200/90 shadow-xs text-[11px] sm:text-xs font-semibold text-[#111111] whitespace-nowrap">
                     {activeTab === 'without' ? '⚠️ STATIC BASELINE' : `✦ ${currentStage.badge}`}
                   </span>
-                  <span className="text-[11px] font-mono text-stone-500">
+                  <span className="text-[10px] font-mono tracking-wider uppercase text-stone-400 whitespace-nowrap">
                     {activeTab === 'with' ? 'LIVE SEQUENCE' : 'Manual Mode'}
                   </span>
                 </div>
 
-                <div className="relative my-auto pt-10 pb-4 flex items-end justify-between h-48 px-3 sm:px-6 z-10">
+                <div className="relative my-auto pt-6 pb-2 flex items-end justify-between h-44 px-3 sm:px-6 z-10">
                   <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 320 180" preserveAspectRatio="none">
                     <path
                       d={
@@ -336,17 +336,27 @@ export default function BrandMetaphorSection() {
                             </motion.div>
                           )}
                         </motion.div>
-
-                        <span className="text-[10px] font-mono font-bold mt-2 text-stone-700 text-center whitespace-nowrap">
-                          {stg.label}
-                        </span>
                       </div>
                     );
                   })}
                 </div>
 
+                {/* 4 Bar Labels Below the Chart */}
+                <div className="grid grid-cols-4 gap-1.5 sm:gap-3 text-center mt-2.5 z-10 px-1">
+                  {growthStages.map((stg) => {
+                    const mobileLabel = stg.stage === 1 ? 'Social' : stg.stage === 3 ? 'Web Dev' : stg.label;
+                    const desktopLabel = stg.label;
+                    return (
+                      <span key={stg.stage} className="text-[10px] sm:text-xs font-medium text-stone-600 leading-tight break-words">
+                        <span className="sm:hidden">{mobileLabel}</span>
+                        <span className="hidden sm:inline">{desktopLabel}</span>
+                      </span>
+                    );
+                  })}
+                </div>
+
                 {activeTab === 'with' ? (
-                  <div className="grid grid-cols-4 gap-1.5 z-10 pt-3 border-t border-stone-200">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-4 border-t border-stone-200/80 z-10">
                     {growthStages.map((stg) => {
                       const isActive = stg.stage === activeStage;
                       return (
@@ -356,13 +366,13 @@ export default function BrandMetaphorSection() {
                             e.stopPropagation();
                             setActiveStage(stg.stage);
                           }}
-                          className={`py-2 px-1 rounded-xl text-[10px] font-mono font-bold truncate transition-all cursor-pointer flex flex-col items-center ${
+                          className={`px-3 py-2 rounded-full text-xs font-semibold text-center whitespace-nowrap transition-all cursor-pointer ${
                             isActive
-                              ? 'bg-[#111111] text-white shadow-sm ring-1 ring-amber-400'
-                              : 'bg-white text-stone-600 border border-stone-200 hover:border-stone-400'
+                              ? 'bg-[#111111] text-white shadow-md ring-1 ring-amber-400'
+                              : 'bg-white text-stone-700 border border-stone-200 hover:border-stone-400 shadow-sm'
                           }`}
                         >
-                          <span>{stg.label}</span>
+                          {stg.label}
                         </button>
                       );
                     })}

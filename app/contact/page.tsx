@@ -7,6 +7,9 @@ import Footer from '@/app/components/Footer';
 export const metadata: Metadata = {
   title: 'Contact Us - DigiHigh Solutions',
   description: 'Get in touch with DigiHigh Solutions for expert digital marketing, web development, and AI-powered content services. Call us at +91 87628 33812 or fill out our contact form.',
+  alternates: {
+    canonical: 'https://digihighsolutions.com/contact',
+  },
 };
 
 export default function ContactPage() {

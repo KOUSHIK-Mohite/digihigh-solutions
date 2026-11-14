@@ -30,6 +30,9 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   return {
     title: `${service.title} - DigiHigh Solutions`,
     description: service.shortDescription,
+    alternates: {
+      canonical: `https://digihighsolutions.com/services/${slug}`,
+    },
   };
 }
 

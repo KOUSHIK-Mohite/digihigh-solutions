@@ -57,6 +57,16 @@ export default function Hero3DPhone() {
   const isInView = useInView(containerRef, { amount: 0.1 });
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -79,6 +89,7 @@ export default function Hero3DPhone() {
   }, [isPaused, isInView]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (isMobile) return;
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;
     const width = rect.width;
@@ -91,6 +102,7 @@ export default function Hero3DPhone() {
   };
 
   const handleMouseLeave = () => {
+    if (isMobile) return;
     x.set(0);
     y.set(0);
   };
@@ -102,16 +114,11 @@ export default function Hero3DPhone() {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{
-        perspective: 1000,
-      }}
+      style={isMobile ? undefined : { perspective: 1000 }}
       className="w-full flex items-center justify-center py-4 relative"
     >
       <motion.div
-        style={{
-          rotateX,
-          rotateY,
-        }}
+        style={isMobile ? undefined : { rotateX, rotateY }}
         className="relative w-full h-[480px] sm:h-[520px] flex items-center justify-center overflow-visible"
       >
         {/* Ambient Glow Backdrop */}
@@ -119,8 +126,12 @@ export default function Hero3DPhone() {
 
         {/* Centerpiece 3D Smartphone Mockup (z-10) */}
         <div
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
+          onMouseEnter={() => {
+            if (!isMobile) setIsPaused(true);
+          }}
+          onMouseLeave={() => {
+            if (!isMobile) setIsPaused(false);
+          }}
           className="relative z-10 w-[260px] sm:w-[285px] mx-auto h-[440px] sm:h-[470px] bg-[#111111] rounded-[48px] p-3.5 shadow-2xl border-4 border-[#27272A]"
         >
           {/* Phone Inner Bezel & Screen */}
@@ -221,22 +232,26 @@ export default function Hero3DPhone() {
             return (
               <motion.div
                 key={p.id}
-                animate={{ y: [0, idx % 2 === 0 ? -4 : 4, 0] }}
-                transition={{ duration: 4 + idx * 0.2, repeat: Infinity, ease: 'easeInOut' }}
-                style={{ transform: 'translateZ(60px)' }}
+                animate={isMobile ? { y: 0 } : { y: [0, idx % 2 === 0 ? -4 : 4, 0] }}
+                transition={isMobile ? {} : { duration: 4 + idx * 0.2, repeat: Infinity, ease: 'easeInOut' }}
+                style={isMobile ? undefined : { transform: 'translateZ(60px)' }}
                 onMouseEnter={() => {
-                  setIsPaused(true);
-                  setActiveIndex(idx);
+                  if (!isMobile) {
+                    setIsPaused(true);
+                    setActiveIndex(idx);
+                  }
                 }}
-                onMouseLeave={() => setIsPaused(false)}
+                onMouseLeave={() => {
+                  if (!isMobile) setIsPaused(false);
+                }}
                 className={`absolute ${positions[idx]} pointer-events-auto z-50`}
               >
                 <Link
                   href={`/services/${p.slug}`}
-                  className={`px-3.5 py-2 rounded-2xl border shadow-xl backdrop-blur-md text-xs font-mono font-bold transition-all flex items-center space-x-2 cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-2xl border shadow-md text-xs font-mono font-bold transition-all flex items-center space-x-2 cursor-pointer ${
                     isActive
                       ? 'bg-[#111111] text-white border-amber-400 ring-2 ring-amber-400/80 scale-105 shadow-[0_0_20px_rgba(245,158,11,0.4)]'
-                      : 'bg-white/95 text-[#111111] border-stone-200 hover:border-amber-400'
+                      : 'bg-white text-[#111111] border-stone-200/90 hover:border-amber-400'
                   }`}
                 >
                   <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: p.color }} />

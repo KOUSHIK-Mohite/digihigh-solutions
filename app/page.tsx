@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ServicesArc from './components/ServicesArc';
@@ -12,6 +13,14 @@ import FaqSection from './components/FaqSection';
 import Footer from './components/Footer';
 import PageAmbientBackdrop from './components/PageAmbientBackdrop';
 import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: 'DigiHigh Solutions — Creative Digital Marketing & Web Studio Bengaluru',
+  description: 'Strategic social media management, targeted digital marketing, SEO optimization, AI-powered content creation, and custom Next.js websites crafted to stay with people.',
+  alternates: {
+    canonical: 'https://digihighsolutions.com',
+  },
+};
 
 export default function Home() {
   return (

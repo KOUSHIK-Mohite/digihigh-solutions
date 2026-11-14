@@ -52,7 +52,7 @@ export default function Hero() {
         {/* Left Column: Bold Editorial Copy (lg:col-span-6) */}
         <div ref={leftColRef} className="lg:col-span-6 space-y-8">
           <div className="inline-flex items-center space-x-3 px-4 py-2 rounded-full bg-white/90 backdrop-blur-md border border-[#E4E4E7] shadow-sm">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#E85D3F] animate-pulse" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#E85D3F] md:animate-pulse" />
             <span className="text-xs font-mono uppercase tracking-widest text-[#111111] font-bold">
               CREATIVE DIGITAL MARKETING & WEB STUDIO &mdash; BENGALURU
             </span>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -12,8 +12,20 @@ export default function HeroMarketingBackdrop() {
   const containerRef = useRef<HTMLDivElement>(null);
   const watermarkRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { amount: 0.1 });
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    const checkMobile = () => {
+      const mobile = window.innerWidth < 768 || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setIsMobile(mobile);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  useEffect(() => {
+    if (isMobile) return;
     const container = containerRef.current;
     if (!container) return;
 
@@ -29,7 +41,7 @@ export default function HeroMarketingBackdrop() {
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.2;
     container.appendChild(renderer.domElement);
@@ -210,13 +222,14 @@ export default function HeroMarketingBackdrop() {
         container.removeChild(renderer.domElement);
       }
     };
-  }, [isInView]);
+  }, [isInView, isMobile]);
 
   return (
     <div ref={containerRef} className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-0">
       {/* Layer 1 — Architectural Studio Grid & Sunlit Aura */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#FAF9F6] via-[#FFF8F3] to-[#F4F1EA] opacity-90" />
       <div className="absolute inset-0 bg-[radial-gradient(#111111_1px,transparent_1px)] [background-size:32px_32px] opacity-40" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(232,93,63,0.12),transparent_65%)] md:hidden pointer-events-none" />
       <div className="absolute -top-32 left-1/4 w-[600px] h-[600px] bg-[#FDE6D8]/60 blur-[60px] rounded-full pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#FEF3C7]/60 blur-[60px] rounded-full pointer-events-none" />
 
@@ -227,8 +240,8 @@ export default function HeroMarketingBackdrop() {
         </div>
       </div>
 
-      {/* Three.js Canvas Container */}
-      <canvas className="absolute inset-0 w-full h-full pointer-events-none" />
+      {/* Three.js Canvas Container (Desktop Only) */}
+      {!isMobile && <canvas className="absolute inset-0 w-full h-full pointer-events-none" />}
     </div>
   );
 }
