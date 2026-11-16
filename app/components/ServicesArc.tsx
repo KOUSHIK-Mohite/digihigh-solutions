@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence, useInView, useMotionValue, useAnimationFrame } from 'framer-motion';
+import { Sparkles } from 'lucide-react';
 
 interface ServiceItem {
   number: string;
@@ -27,7 +28,7 @@ const services: ServiceItem[] = [
     description: 'Build thriving brand communities and drive high-engagement campaigns across Instagram, LinkedIn, and Twitter.',
     deliverables: ['Content Strategy', 'Community Growth', 'Analytics & Reports'],
     color: '#E85D3F',
-    badge: '✦ COMMUNITY',
+    badge: 'COMMUNITY',
     sphereColor: 'from-[#FF8A65] via-[#E85D3F] to-[#8C1D04]',
   },
   {
@@ -39,7 +40,7 @@ const services: ServiceItem[] = [
     description: 'Scale revenue with data-driven performance marketing, high-ROI paid ads, and holistic multi-channel funnels.',
     deliverables: ['PPC & Meta Ads', 'Conversion Optimization', 'Retargeting Funnels'],
     color: '#F59E0B',
-    badge: '✦ CORE CAPABILITY',
+    badge: 'CORE CAPABILITY',
     sphereColor: 'from-[#FCD34D] via-[#F59E0B] to-[#78350F]',
   },
   {
@@ -51,7 +52,7 @@ const services: ServiceItem[] = [
     description: 'Dominate search rankings and capture organic high-intent traffic with technical SEO and authoritative content architecture.',
     deliverables: ['Technical Audit', 'Keyword Dominance', 'Backlink Building'],
     color: '#10B981',
-    badge: '✦ TOP RANK',
+    badge: 'TOP RANK',
     sphereColor: 'from-[#34D399] via-[#10B981] to-[#064E3B]',
   },
   {
@@ -62,9 +63,9 @@ const services: ServiceItem[] = [
     subtitle: 'Generative Media',
     description: 'Supercharge your brand voice with bleeding-edge generative AI workflows, copywriting, and dynamic visual media.',
     deliverables: ['Generative Copy', 'Visual Asset Scaling', 'Personalized Messaging'],
-    color: '#7C3AED',
-    badge: '✦ BRAND VOICE',
-    sphereColor: 'from-[#A78BFA] via-[#7C3AED] to-[#3B0764]',
+    color: '#D97706',
+    badge: 'BRAND VOICE',
+    sphereColor: 'from-[#FBBF24] via-[#D97706] to-[#78350F]',
   },
   {
     number: '05',
@@ -75,7 +76,7 @@ const services: ServiceItem[] = [
     description: 'Architecting lightning-fast, conversion-optimized, and visually stunning web experiences built for modern enterprises.',
     deliverables: ['Next.js / React', 'Immersive UI/UX', 'Blazing Performance'],
     color: '#0D9488',
-    badge: '✦ LIGHTNING FAST',
+    badge: 'LIGHTNING FAST',
     sphereColor: 'from-[#2DD4BF] via-[#0D9488] to-[#134E4A]',
   },
 ];
@@ -141,27 +142,25 @@ function OrbitPlanet({
         onSelect();
       }}
     >
-      {/* Centered 3D Planet Sphere (36px / w-9 h-9) */}
-      <div className={`w-9 h-9 rounded-full bg-gradient-to-br ${service.sphereColor} shadow-[0_0_18px_rgba(255,255,255,0.35)] border border-white/30 flex items-center justify-center`}>
+      <div className={`w-9 h-9 rounded-full bg-gradient-to-br ${service.sphereColor} shadow-md border border-white/30 flex items-center justify-center`}>
         <div className="w-3 h-3 rounded-full bg-white/75 blur-[0.5px] -translate-x-0.5 -translate-y-0.5" />
       </div>
 
-      {/* Horizontal Service Label Pill centered directly below sphere */}
       <motion.button
         type="button"
         onClick={(e) => {
           e.stopPropagation();
           onSelect();
         }}
-        whileHover={{ scale: 1.12 }}
+        whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        className={`absolute top-full mt-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-lg border shadow-lg font-mono text-[10px] sm:text-[11px] font-bold transition-all cursor-pointer flex items-center space-x-1 whitespace-nowrap z-30 pointer-events-auto ${
+        className={`absolute top-full mt-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-md border shadow-sm font-mono text-[10px] sm:text-[11px] font-bold transition-all cursor-pointer flex items-center space-x-1 whitespace-nowrap z-30 pointer-events-auto ${
           isActive
-            ? 'bg-[#111111] text-white border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.4)] ring-2 ring-amber-400/80 scale-105'
+            ? 'bg-[#111111] text-white border-amber-400 ring-2 ring-amber-400/80'
             : 'bg-[#111827]/95 text-stone-200 border-stone-700 hover:border-amber-400'
         }`}
       >
-        <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: service.color }} />
+        <span className="w-2 h-2 rounded-sm flex-shrink-0" style={{ backgroundColor: service.color }} />
         <span className="whitespace-nowrap">{service.shortLabel}</span>
       </motion.button>
     </motion.div>
@@ -221,16 +220,17 @@ export default function ServicesArc() {
   return (
     <section
       id="services"
-      className="pt-10 pb-14 md:pt-12 md:pb-16 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6] text-[#111111] relative w-full max-w-full overflow-hidden border-t border-[#E4E4E7] scroll-mt-20"
+      className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6] text-[#111111] relative w-full max-w-full overflow-hidden border-t border-[#E4E4E7] scroll-mt-20"
     >
       <div className="max-w-7xl mx-auto relative z-10 w-full">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-stone-200/90 text-[11px] font-semibold tracking-wider uppercase text-[#0D9488] whitespace-nowrap shadow-xs mb-2">
-              Solar Eclipse Orbital Capabilities
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#111111]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white border border-[#E4E4E7] text-xs font-semibold tracking-wider uppercase text-[#0D9488] mb-3 shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-[#0D9488]" />
+              <span>Solar Eclipse Orbital Capabilities</span>
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[#111111]">
               Everything your brand needs to <span className="italic font-serif text-[#E85D3F]">move</span>.
             </h2>
           </div>
@@ -246,32 +246,26 @@ export default function ServicesArc() {
         </div>
 
         {/* 12-Column Side-by-Side Grid Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
-          {/* Left Column: Solar Eclipse Orbit Stage (lg:col-span-7) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          {/* Left Column: Solar Eclipse Orbit Stage */}
           <div
             ref={portalRef}
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
-            className="lg:col-span-7 w-full h-[280px] sm:h-[340px] lg:h-[385px] relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#090D16] via-[#111827] to-[#1A1325] border border-stone-800/80 shadow-2xl flex items-center justify-center cursor-pointer select-none"
+            className="lg:col-span-7 w-full h-[320px] sm:h-[380px] lg:h-[420px] relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#090D16] via-[#111827] to-[#1F2937] border border-stone-800 shadow-sm flex items-center justify-center cursor-pointer select-none"
           >
-            {/* Scaler wrapper for mobile vs desktop */}
-            <div className="absolute inset-0 flex items-center justify-center scale-[0.58] sm:scale-[0.78] lg:scale-[0.90] origin-center pointer-events-none">
-              {/* Central Total Solar Eclipse at z-20 */}
+            <div className="absolute inset-0 flex items-center justify-center scale-[0.6] sm:scale-[0.8] lg:scale-[0.95] origin-center pointer-events-none">
               <div className="absolute z-20 flex items-center justify-center pointer-events-none">
                 <div className="absolute w-44 h-44 rounded-full bg-gradient-to-tr from-[#E85D3F]/30 via-[#F59E0B]/35 to-transparent blur-2xl pointer-events-none" />
                 <div
-                  className="w-28 h-28 rounded-full bg-[#05070C] text-white flex flex-col items-center justify-center relative z-20 text-center p-2 border border-stone-800"
-                  style={{
-                    boxShadow: '0 0 40px rgba(245, 158, 11, 0.5), -4px 4px 22px rgba(232, 93, 63, 0.4)',
-                  }}
+                  className="w-28 h-28 rounded-full bg-[#05070C] text-white flex flex-col items-center justify-center relative z-20 text-center p-2 border border-stone-800 shadow-lg"
                 >
-                  <div className="absolute top-2 right-3 w-2 h-2 bg-white rounded-full shadow-[0_0_10px_#F59E0B]" />
+                  <div className="absolute top-2 right-3 w-2 h-2 bg-white rounded-full" />
                   <span className="text-[10px] font-mono text-[#F59E0B] font-bold tracking-widest">CORE</span>
                   <span className="text-xs font-bold tracking-wider text-white">DIGIHIGH</span>
                 </div>
               </div>
 
-              {/* Zero-size centered anchor at exact center (left-1/2 top-1/2) */}
               <div className="absolute left-1/2 top-1/2 w-0 h-0 pointer-events-none z-15">
                 <svg className="overflow-visible" width="1" height="1">
                   <ellipse
@@ -296,7 +290,6 @@ export default function ServicesArc() {
                     strokeWidth="1"
                   />
 
-                  {/* Faint radial tethers */}
                   {services.map((_, idx) => (
                     <line
                       key={idx}
@@ -311,7 +304,6 @@ export default function ServicesArc() {
                     />
                   ))}
 
-                  {/* Active Glowing Energy Pipe Outer Glow */}
                   <line
                     x1="0"
                     y1="0"
@@ -324,7 +316,6 @@ export default function ServicesArc() {
                     ref={activeLineOuterRef}
                   />
 
-                  {/* Active Glowing Energy Pipe Animated Dashed Core */}
                   <line
                     x1="0"
                     y1="0"
@@ -340,7 +331,6 @@ export default function ServicesArc() {
                 </svg>
               </div>
 
-              {/* Orbiting Planets Container */}
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                 {services.map((service, index) => (
                   <OrbitPlanet
@@ -360,25 +350,20 @@ export default function ServicesArc() {
             </div>
           </div>
 
-          {/* Right Column: White Service Inspector Card (lg:col-span-5) */}
+          {/* Right Column: Service Inspector Card */}
           <div className="lg:col-span-5 w-full">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeService.slug}
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.3 }}
-                className="bg-white border border-[#E4E4E7] rounded-3xl p-5 sm:p-6 shadow-xl relative overflow-hidden w-full"
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.2 }}
+                className="bg-white border border-[#E4E4E7] rounded-3xl p-6 sm:p-8 shadow-sm relative overflow-hidden w-full"
               >
-                <div
-                  className="absolute top-0 right-0 w-28 h-28 rounded-full filter blur-2xl opacity-20 pointer-events-none"
-                  style={{ backgroundColor: activeService.color }}
-                />
-
                 <div className="flex justify-between items-center mb-4">
                   <span
-                    className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full border shadow-sm"
+                    className="text-[11px] font-mono font-bold px-3 py-1 rounded-md border shadow-sm"
                     style={{ color: activeService.color, borderColor: '#E4E4E7', backgroundColor: '#FAF9F6' }}
                   >
                     {activeService.badge}
@@ -386,7 +371,7 @@ export default function ServicesArc() {
                   <div className="flex items-center space-x-2.5">
                     <button
                       onClick={handlePrev}
-                      className="w-7 h-7 rounded-full border border-stone-200 bg-[#FAF9F6] text-[#111111] hover:bg-[#111111] hover:text-white flex items-center justify-center font-mono text-xs transition-colors cursor-pointer"
+                      className="w-7 h-7 rounded-md border border-stone-200 bg-[#FAF9F6] text-[#111111] hover:bg-[#111111] hover:text-white flex items-center justify-center font-mono text-xs transition-colors cursor-pointer"
                       title="Previous Service"
                     >
                       &larr;
@@ -396,7 +381,7 @@ export default function ServicesArc() {
                     </span>
                     <button
                       onClick={handleNext}
-                      className="w-7 h-7 rounded-full border border-stone-200 bg-[#FAF9F6] text-[#111111] hover:bg-[#111111] hover:text-white flex items-center justify-center font-mono text-xs transition-colors cursor-pointer"
+                      className="w-7 h-7 rounded-md border border-stone-200 bg-[#FAF9F6] text-[#111111] hover:bg-[#111111] hover:text-white flex items-center justify-center font-mono text-xs transition-colors cursor-pointer"
                       title="Next Service"
                     >
                       &rarr;
@@ -408,19 +393,19 @@ export default function ServicesArc() {
                   {activeService.title}
                 </h3>
                 <p className="text-[11px] font-mono font-bold text-[#0D9488] mb-2">{activeService.subtitle}</p>
-                <p className="text-[#52525B] text-sm leading-relaxed font-light mb-4">
+                <p className="text-[#52525B] text-sm leading-relaxed font-light mb-6">
                   {activeService.description}
                 </p>
 
-                <div className="space-y-1.5 mb-5">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-stone-500 font-bold block mb-1.5">
+                <div className="space-y-1.5 mb-6">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-stone-500 font-bold block mb-2">
                     Core Deliverables
                   </span>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-2">
                     {activeService.deliverables.map((item, idx) => (
                       <span
                         key={idx}
-                        className="text-[11px] font-mono font-medium px-2.5 py-0.5 rounded-full bg-[#FAF9F6] text-[#52525B] border border-[#E4E4E7]"
+                        className="text-[11px] font-mono font-medium px-3 py-1 rounded-md bg-[#FAF9F6] text-[#52525B] border border-[#E4E4E7]"
                       >
                         {item}
                       </span>
@@ -430,7 +415,7 @@ export default function ServicesArc() {
 
                 <Link
                   href={`/services/${activeService.slug}`}
-                  className="inline-flex items-center justify-center w-full px-6 py-3 text-xs sm:text-sm font-bold text-white bg-[#111111] hover:bg-[#E85D3F] rounded-2xl shadow-sm transition-all duration-300"
+                  className="inline-flex items-center justify-center w-full px-6 py-3.5 text-xs sm:text-sm font-bold text-white bg-[#111111] hover:bg-[#E85D3F] rounded-lg shadow-sm transition-all duration-200"
                 >
                   <span>EXPLORE SERVICE &rarr;</span>
                 </Link>

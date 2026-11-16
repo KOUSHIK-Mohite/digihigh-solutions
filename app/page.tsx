@@ -15,7 +15,7 @@ import PageAmbientBackdrop from './components/PageAmbientBackdrop';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'DigiHigh Solutions — Creative Digital Marketing & Web Studio Bengaluru',
+  title: 'DigiHigh Solutions - Creative Digital Marketing & Web Studio Bengaluru',
   description: 'Strategic social media management, targeted digital marketing, SEO optimization, AI-powered content creation, and custom Next.js websites crafted to stay with people.',
   alternates: {
     canonical: 'https://digihighsolutions.com',
@@ -113,7 +113,7 @@ export default function Home() {
               />
 
               <div className="relative z-10 space-y-8">
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/25 text-[11px] font-semibold tracking-wider uppercase text-amber-300 whitespace-nowrap shadow-xs mx-auto">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/10 border border-white/25 text-[11px] font-semibold tracking-wider uppercase text-amber-300 whitespace-nowrap shadow-sm mx-auto">
                   Ready to Move
                 </span>
                 <h2 className="text-4xl sm:text-6xl font-black tracking-tight text-white">
@@ -125,7 +125,7 @@ export default function Home() {
                 <div className="pt-4">
                   <Link
                     href="/contact"
-                    className="inline-flex items-center px-10 py-5 text-lg font-bold text-white bg-[#E85D3F] hover:bg-[#D1492C] rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-0.5"
+                    className="inline-flex items-center px-10 py-5 text-lg font-bold text-white bg-[#E85D3F] hover:bg-[#D1492C] rounded-lg shadow-sm transition-all duration-200"
                   >
                     <span>LET'S TALK &rarr;</span>
                   </Link>

@@ -73,8 +73,6 @@ export default function ContactForm() {
       newErrors.phone = 'Please enter a valid phone number';
     }
 
-    /* Removed message validation checks as message is now optional */
-
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -170,19 +168,19 @@ export default function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {submitError && (
-        <div className="p-4 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">
+        <div className="p-4 rounded-md bg-red-50 border border-red-200 text-red-700 text-sm">
           {submitError}
         </div>
       )}
 
       {isSubmitted && (
-        <div className="p-4 rounded-lg bg-green-50 border border-green-200 text-green-800 text-sm font-medium">
+        <div className="p-4 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium">
           Thank you! Your enquiry has been received. Our team will get back to you shortly.
         </div>
       )}
 
       <div>
-        <label htmlFor="fullName" className="block text-sm font-semibold text-gray-700 mb-2">
+        <label htmlFor="fullName" className="block text-sm font-semibold text-[#111111] mb-2">
           Full Name *
         </label>
         <input
@@ -191,8 +189,8 @@ export default function ContactForm() {
           name="fullName"
           value={formData.fullName}
           onChange={handleChange}
-          className={`w-full px-4 py-3 text-slate-900 bg-white placeholder:text-slate-400 border rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all ${
-            errors.fullName ? 'border-red-500' : 'border-slate-300'
+          className={`w-full px-4 py-3 text-[#111111] bg-white placeholder:text-stone-400 border rounded-lg focus:ring-2 focus:ring-[#E85D3F]/20 focus:border-[#E85D3F] transition-all ${
+            errors.fullName ? 'border-red-500' : 'border-[#E4E4E7]'
           }`}
           placeholder="Enter your full name"
           disabled={isLoading || isSubmitted}
@@ -203,7 +201,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
+        <label htmlFor="email" className="block text-sm font-semibold text-[#111111] mb-2">
           Email Address *
         </label>
         <input
@@ -212,8 +210,8 @@ export default function ContactForm() {
           name="email"
           value={formData.email}
           onChange={handleChange}
-          className={`w-full px-4 py-3 text-slate-900 bg-white placeholder:text-slate-400 border rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all ${
-            errors.email ? 'border-red-500' : 'border-slate-300'
+          className={`w-full px-4 py-3 text-[#111111] bg-white placeholder:text-stone-400 border rounded-lg focus:ring-2 focus:ring-[#E85D3F]/20 focus:border-[#E85D3F] transition-all ${
+            errors.email ? 'border-red-500' : 'border-[#E4E4E7]'
           }`}
           placeholder="your.email@example.com"
           disabled={isLoading || isSubmitted}
@@ -224,7 +222,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 mb-2">
+        <label htmlFor="phone" className="block text-sm font-semibold text-[#111111] mb-2">
           Phone Number *
         </label>
         <input
@@ -233,8 +231,8 @@ export default function ContactForm() {
           name="phone"
           value={formData.phone}
           onChange={handleChange}
-          className={`w-full px-4 py-3 text-slate-900 bg-white placeholder:text-slate-400 border rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all ${
-            errors.phone ? 'border-red-500' : 'border-slate-300'
+          className={`w-full px-4 py-3 text-[#111111] bg-white placeholder:text-stone-400 border rounded-lg focus:ring-2 focus:ring-[#E85D3F]/20 focus:border-[#E85D3F] transition-all ${
+            errors.phone ? 'border-red-500' : 'border-[#E4E4E7]'
           }`}
           placeholder="+91 12345 67890"
           disabled={isLoading || isSubmitted}
@@ -245,7 +243,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="service" className="block text-sm font-semibold text-gray-700 mb-2">
+        <label htmlFor="service" className="block text-sm font-semibold text-[#111111] mb-2">
           Service Interested In
         </label>
         <select
@@ -253,11 +251,11 @@ export default function ContactForm() {
           name="service"
           value={formData.service}
           onChange={handleChange}
-          className="w-full px-4 py-3 text-slate-900 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all"
+          className="w-full px-4 py-3 text-[#111111] bg-white border border-[#E4E4E7] rounded-lg focus:ring-2 focus:ring-[#E85D3F]/20 focus:border-[#E85D3F] transition-all"
           disabled={isLoading || isSubmitted}
         >
           {serviceOptions.map(option => (
-            <option key={option.value} value={option.value} className="text-slate-900 bg-white">
+            <option key={option.value} value={option.value} className="text-[#111111] bg-white">
               {option.label}
             </option>
           ))}
@@ -265,7 +263,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="message" className="block text-sm font-semibold text-gray-700 mb-2">
+        <label htmlFor="message" className="block text-sm font-semibold text-[#111111] mb-2">
           Project Message (Optional)
         </label>
         <textarea
@@ -274,8 +272,8 @@ export default function ContactForm() {
           value={formData.message}
           onChange={handleChange}
           rows={6}
-          className={`w-full px-4 py-3 text-slate-900 bg-white placeholder:text-slate-400 border rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all resize-none ${
-            errors.message ? 'border-red-500' : 'border-slate-300'
+          className={`w-full px-4 py-3 text-[#111111] bg-white placeholder:text-stone-400 border rounded-lg focus:ring-2 focus:ring-[#E85D3F]/20 focus:border-[#E85D3F] transition-all resize-none ${
+            errors.message ? 'border-red-500' : 'border-[#E4E4E7]'
           }`}
           placeholder="Tell us about your project and how we can help..."
           disabled={isLoading || isSubmitted}
@@ -288,18 +286,18 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={isLoading || isSubmitted}
-        className={`w-full py-4 px-6 rounded-lg font-semibold text-white transition-all duration-300 ${
+        className={`w-full py-4 px-6 rounded-lg font-semibold text-white transition-all duration-200 ${
           isLoading
-            ? 'bg-gray-400 cursor-not-allowed'
+            ? 'bg-stone-400 cursor-not-allowed'
             : isSubmitted
-            ? 'bg-green-600'
-            : 'bg-gradient-to-r from-blue-600 to-purple-600 hover:shadow-lg hover:scale-105'
+            ? 'bg-emerald-600'
+            : 'bg-[#111111] hover:bg-[#E85D3F] shadow-sm'
         }`}
       >
         {isLoading
           ? 'Sending Message...'
           : isSubmitted
-          ? 'Message Sent Successfully!'
+          ? 'Message Sent Successfully'
           : 'Send Message'}
       </button>
     </form>

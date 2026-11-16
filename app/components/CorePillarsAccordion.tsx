@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { Sparkles, Zap, Heart, Compass, Code, Clock } from 'lucide-react';
 
 interface Pillar {
   number: string;
@@ -47,12 +48,13 @@ export default function CorePillarsAccordion() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <section id="pillars" className="py-12 md:py-16 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6] border-t border-[#E4E4E7] relative overflow-hidden scroll-mt-20">
+    <section id="pillars" className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6] border-t border-[#E4E4E7] relative overflow-hidden scroll-mt-20">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-stone-200/90 text-[11px] font-semibold tracking-wider uppercase text-[#E85D3F] whitespace-nowrap shadow-xs mb-3">
-            Core Pillars
-          </span>
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white border border-[#E4E4E7] text-xs font-semibold tracking-wider uppercase text-[#E85D3F] mb-3 shadow-sm">
+            <Sparkles className="w-3.5 h-3.5 text-[#E85D3F]" />
+            <span>Core Pillars</span>
+          </div>
           <h2 className="text-4xl sm:text-6xl font-black tracking-tight text-[#111111]">
             Engineered for <span className="italic font-serif text-[#E85D3F]">Excellence</span>
           </h2>
@@ -61,7 +63,7 @@ export default function CorePillarsAccordion() {
           </p>
         </div>
 
-        {/* Desktop Expanding Spotlight Accordion (lg:flex) */}
+        {/* Desktop Expanding Spotlight Accordion */}
         <div className="hidden lg:flex flex-row gap-4 h-[380px] w-full">
           {pillars.map((pillar, idx) => {
             const isActive = activeIndex === idx;
@@ -72,85 +74,58 @@ export default function CorePillarsAccordion() {
                 layout
                 onMouseEnter={() => setActiveIndex(idx)}
                 onClick={() => setActiveIndex(idx)}
-                transition={{ type: 'spring', stiffness: 240, damping: 26 }}
+                transition={{ type: 'spring', stiffness: 220, damping: 25 }}
                 style={{ flex: isActive ? 2.6 : 1 }}
-                className={`bg-white border rounded-3xl p-7 shadow-sm cursor-pointer relative overflow-hidden flex flex-col justify-between transition-colors duration-300 ${
-                  isActive ? 'border-[#E85D3F] bg-gradient-to-br from-white via-white to-[#FFF5F2]' : 'border-[#E4E4E7] hover:border-stone-400'
+                className={`bg-white border rounded-3xl p-7 shadow-sm cursor-pointer relative overflow-hidden flex flex-col justify-between transition-colors duration-200 ${
+                  isActive ? 'border-[#E85D3F] bg-white' : 'border-[#E4E4E7] hover:border-stone-400'
                 }`}
               >
-                {/* Top Header */}
                 <div className="flex justify-between items-start z-10">
                   <span
-                    className={`text-xs font-mono font-bold px-3 py-1 rounded-full border transition-colors ${
-                      isActive ? 'bg-[#FAF9F6] text-[#E85D3F] border-[#FED7AA]' : 'bg-[#FAF9F6] text-stone-500 border-stone-200'
+                    className={`text-xs font-mono font-bold px-3 py-1 rounded-md border transition-colors ${
+                      isActive ? 'bg-[#FAF9F6] text-[#E85D3F] border-[#E85D3F]/30' : 'bg-[#FAF9F6] text-stone-500 border-[#E4E4E7]'
                     }`}
                   >
                     {pillar.badge}
                   </span>
                 </div>
 
-                {/* Middle Micro-Visual & Expanded Content */}
                 <div className="my-auto relative z-10 space-y-4">
-                  {/* Bespoke SVG Micro-Visual */}
                   <div className="h-16 flex items-center">
                     {idx === 0 && (
                       <div className="flex items-center space-x-2">
-                        <motion.div
-                          animate={{ scale: [1, 1.2, 1], rotate: [0, 15, 0] }}
-                          transition={{ repeat: Infinity, duration: 2 }}
-                          className="w-10 h-10 rounded-2xl bg-[#E85D3F]/10 border border-[#E85D3F]/30 flex items-center justify-center text-xl text-[#E85D3F]"
-                        >
-                          ⚡
-                        </motion.div>
-                        <div className="flex space-x-1">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#E85D3F] animate-ping" />
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B]" />
+                        <div className="w-10 h-10 rounded-xl bg-[#E85D3F]/10 border border-[#E85D3F]/30 flex items-center justify-center text-[#E85D3F]">
+                          <Zap className="w-5 h-5" />
                         </div>
                       </div>
                     )}
                     {idx === 1 && (
                       <div className="flex items-center space-x-2">
-                        <motion.div
-                          animate={{ scale: [1, 1.15, 1] }}
-                          transition={{ repeat: Infinity, duration: 1.5 }}
-                          className="w-10 h-10 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center text-lg text-rose-500"
-                        >
-                          ❤️
-                        </motion.div>
-                        <div className="w-8 h-1 bg-rose-200 rounded-full overflow-hidden">
-                          <motion.div
-                            animate={{ width: ['0%', '100%', '0%'] }}
-                            transition={{ repeat: Infinity, duration: 2 }}
-                            className="h-full bg-rose-500"
-                          />
+                        <div className="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-500">
+                          <Heart className="w-5 h-5" />
                         </div>
                       </div>
                     )}
                     {idx === 2 && (
                       <div className="flex items-center space-x-2">
-                        <motion.div
-                          animate={{ rotate: 360 }}
-                          transition={{ repeat: Infinity, duration: 8, ease: 'linear' }}
-                          className="w-10 h-10 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-lg text-amber-600"
-                        >
-                          🧭
-                        </motion.div>
-                        <span className="text-xs font-mono text-amber-700 font-bold">100% DATA</span>
+                        <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
+                          <Compass className="w-5 h-5" />
+                        </div>
                       </div>
                     )}
                     {idx === 3 && (
                       <div className="flex items-center space-x-2">
-                        <div className="px-2.5 py-1 bg-teal-50 border border-teal-200 rounded-xl text-xs font-mono font-bold text-[#0D9488] flex items-center space-x-1">
+                        <div className="px-3 py-1.5 bg-teal-50 border border-teal-200 rounded-xl text-xs font-mono font-bold text-[#0D9488] flex items-center space-x-1.5">
+                          <Code className="w-4 h-4" />
                           <span>Next.js</span>
-                          <span className="w-2 h-2 rounded-full bg-[#0D9488] animate-pulse" />
                         </div>
                       </div>
                     )}
                     {idx === 4 && (
                       <div className="flex items-center space-x-2">
-                        <div className="px-2.5 py-1 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-mono font-bold text-emerald-700 flex items-center space-x-1.5">
-                          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                          <span>24/7 IST ONLINE</span>
+                        <div className="px-3 py-1.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-mono font-bold text-emerald-700 flex items-center space-x-1.5">
+                          <Clock className="w-4 h-4" />
+                          <span>24/7 IST</span>
                         </div>
                       </div>
                     )}
@@ -164,7 +139,7 @@ export default function CorePillarsAccordion() {
                     <motion.p
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.3 }}
+                      transition={{ duration: 0.2 }}
                       className="text-sm text-[#52525B] font-light leading-relaxed"
                     >
                       {pillar.desc}
@@ -172,11 +147,10 @@ export default function CorePillarsAccordion() {
                   )}
                 </div>
 
-                {/* Giant Watermark Number */}
                 <div className="absolute -bottom-6 -right-4 pointer-events-none select-none">
                   <span
-                    className={`text-8xl font-black font-mono transition-colors duration-300 ${
-                      isActive ? 'text-[#E85D3F]/15' : 'text-stone-900/[0.04]'
+                    className={`text-8xl font-black font-mono transition-colors duration-200 ${
+                      isActive ? 'text-[#E85D3F]/10' : 'text-stone-900/[0.04]'
                     }`}
                   >
                     {pillar.number}
@@ -187,21 +161,16 @@ export default function CorePillarsAccordion() {
           })}
         </div>
 
-        {/* Mobile / Tablet Stack Layout (< lg) */}
+        {/* Mobile / Tablet Stack Layout */}
         <div className="block lg:hidden space-y-4">
-          {pillars.map((pillar, idx) => {
-            const isActive = activeIndex === idx;
-
+          {pillars.map((pillar) => {
             return (
               <div
                 key={pillar.number}
-                onClick={() => setActiveIndex(idx)}
-                className={`bg-white border rounded-3xl p-6 shadow-sm cursor-pointer transition-all duration-300 ${
-                  isActive ? 'border-[#E85D3F] bg-[#FFF5F2]' : 'border-[#E4E4E7]'
-                }`}
+                className="bg-white border border-[#E4E4E7] rounded-3xl p-6 shadow-sm"
               >
                 <div className="flex justify-between items-center mb-4">
-                  <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-stone-100 text-[#111111] border">
+                  <span className="text-xs font-mono font-bold px-3 py-1 rounded-md bg-[#FAF9F6] text-[#111111] border border-[#E4E4E7]">
                     {pillar.badge}
                   </span>
                   <span className="text-2xl font-black font-mono text-[#E85D3F]">{pillar.number}</span>

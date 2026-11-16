@@ -226,14 +226,14 @@ export default function HeroMarketingBackdrop() {
 
   return (
     <div ref={containerRef} className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-0">
-      {/* Layer 1 — Architectural Studio Grid & Sunlit Aura */}
+      {/* Layer 1 - Architectural Studio Grid & Sunlit Aura */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#FAF9F6] via-[#FFF8F3] to-[#F4F1EA] opacity-90" />
       <div className="absolute inset-0 bg-[radial-gradient(#111111_1px,transparent_1px)] [background-size:32px_32px] opacity-40" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(232,93,63,0.12),transparent_65%)] md:hidden pointer-events-none" />
       <div className="absolute -top-32 left-1/4 w-[600px] h-[600px] bg-[#FDE6D8]/60 blur-[60px] rounded-full pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#FEF3C7]/60 blur-[60px] rounded-full pointer-events-none" />
 
-      {/* Layer 2 — Giant Kinetic Editorial Watermark */}
+      {/* Layer 2 - Giant Kinetic Editorial Watermark */}
       <div className="absolute top-1/2 left-0 transform -translate-y-1/2 w-full overflow-hidden whitespace-nowrap pointer-events-none select-none z-0">
         <div ref={watermarkRef} className="text-[14vw] font-black font-mono tracking-tighter text-stone-900/[0.03] uppercase transition-transform duration-75">
           DIGITAL &bull; CREATIVE &bull; GROWTH &bull; SOLUTIONS &bull;

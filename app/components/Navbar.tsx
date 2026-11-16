@@ -102,7 +102,7 @@ export default function Navbar() {
           <div className="hidden md:inline-flex">
             <Link
               href="/contact"
-              className="px-5 py-2.5 rounded-full bg-[#111111] hover:bg-[#E85D3F] text-white text-xs font-semibold tracking-wide transition-colors shadow-sm"
+              className="px-5 py-2.5 rounded-md bg-[#111111] hover:bg-[#E85D3F] text-white text-xs font-semibold tracking-wide transition-colors shadow-sm"
             >
               GET A QUOTE &rarr;
             </Link>
@@ -178,7 +178,7 @@ export default function Navbar() {
               <Link
                 href="/contact"
                 onClick={() => setIsOpen(false)}
-                className="w-full py-4 rounded-full bg-[#111111] hover:bg-[#E85D3F] text-white text-center text-sm font-semibold tracking-wide transition-colors shadow-lg block"
+                className="w-full py-4 rounded-md bg-[#111111] hover:bg-[#E85D3F] text-white text-center text-sm font-semibold tracking-wide transition-colors shadow-lg block"
               >
                 GET A QUOTE &rarr;
               </Link>

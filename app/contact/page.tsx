@@ -137,10 +137,10 @@ export default function ContactPage() {
                 <h3 className="text-lg font-bold text-[#111111] mb-4">Business Hours</h3>
                 <div className="space-y-2 text-[#52525B] text-sm">
                   <div className="flex justify-between">
-                    <span>Monday – Sunday</span>
+                    <span>Monday - Sunday</span>
                     <span className="font-medium text-emerald-600">24/7 (Open All Days)</span>
                   </div>
-                  <p className="text-xs text-zinc-400 mt-4">* All times are in Indian Standard Time (IST) — Our team is available 24/7 for client support and inquiries.</p>
+                  <p className="text-xs text-zinc-400 mt-4">* All times are in Indian Standard Time (IST) - Our team is available 24/7 for client support and inquiries.</p>
                 </div>
               </div>
             </div>

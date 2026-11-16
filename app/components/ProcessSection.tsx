@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Sparkles } from 'lucide-react';
 
 interface RadarNode {
   title: string;
@@ -10,7 +11,7 @@ interface RadarNode {
   deliverables: string[];
   description: string;
   color: string;
-  sphereColor: string; // 3D sphere radial gradient colors
+  sphereColor: string;
 }
 
 const radarNodes: RadarNode[] = [
@@ -43,8 +44,8 @@ const radarNodes: RadarNode[] = [
     subtitle: 'Generative Media',
     deliverables: ['Generative Copy', 'Visual Asset Scaling', 'Personalized Messaging'],
     description: 'Supercharging your brand voice with bleeding-edge generative AI workflows, copywriting, and dynamic visual media.',
-    color: '#7C3AED',
-    sphereColor: 'from-[#A78BFA] via-[#7C3AED] to-[#3B0764]',
+    color: '#D97706',
+    sphereColor: 'from-[#FBBF24] via-[#D97706] to-[#78350F]',
   },
   {
     title: 'Web Dev',
@@ -62,7 +63,6 @@ export default function ProcessSection() {
   const [angleOffset, setAngleOffset] = useState(0);
   const animationRef = useRef<number | null>(null);
 
-  // Smooth celestial orbital rotation loop
   useEffect(() => {
     let lastTime = performance.now();
 
@@ -71,7 +71,7 @@ export default function ProcessSection() {
       lastTime = time;
 
       if (!isPaused) {
-        setAngleOffset((prev) => prev + delta * 0.28); // cinematic speed
+        setAngleOffset((prev) => prev + delta * 0.28);
       }
 
       animationRef.current = requestAnimationFrame(animate);
@@ -84,10 +84,9 @@ export default function ProcessSection() {
   }, [isPaused]);
 
   const activeNode = radarNodes[activeNodeIndex];
-  const rx = 145; // ellipse x radius
-  const ry = 95;  // ellipse y radius (tilted 3D effect)
+  const rx = 145;
+  const ry = 95;
 
-  // Calculate active node coordinates on the tilted ellipse
   const activeAngle = (activeNodeIndex * 2 * Math.PI) / radarNodes.length + angleOffset;
   const activeX = Math.cos(activeAngle) * rx;
   const activeY = Math.sin(activeAngle) * ry;
@@ -95,13 +94,14 @@ export default function ProcessSection() {
   return (
     <section
       id="process"
-      className="py-32 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6] text-[#111111] relative w-full max-w-full overflow-hidden border-t border-[#E4E4E7]"
+      className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6] text-[#111111] relative w-full max-w-full overflow-hidden border-t border-[#E4E4E7]"
     >
       <div className="max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs uppercase tracking-widest text-[#E85D3F] font-mono mb-3 block font-bold">
-            [ CELESTIAL TWILIGHT PORTAL & SOLAR ECLIPSE HUB ]
-          </span>
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white border border-[#E4E4E7] text-xs font-semibold tracking-wider uppercase text-[#E85D3F] mb-3 shadow-sm">
+            <Sparkles className="w-3.5 h-3.5 text-[#E85D3F]" />
+            <span>Celestial Twilight Portal & Solar Eclipse Hub</span>
+          </div>
           <h2 className="text-4xl sm:text-6xl font-black tracking-tight text-[#111111] mb-4">
             The DigiHigh <span className="italic font-serif text-[#E85D3F]">Growth Engine</span>
           </h2>
@@ -110,25 +110,13 @@ export default function ProcessSection() {
           </p>
         </div>
 
-        {/* Interactive Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Column: Framer Celestial Twilight Portal (lg:col-span-7) */}
           <div
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
-            className="lg:col-span-7 relative h-[480px] bg-gradient-to-br from-[#090D16] via-[#111827] to-[#1A1325] rounded-3xl border border-stone-800/80 shadow-2xl p-8 flex items-center justify-center overflow-hidden cursor-pointer"
+            className="lg:col-span-7 relative h-[480px] bg-gradient-to-br from-[#090D16] via-[#111827] to-[#1F2937] rounded-3xl border border-stone-800 shadow-sm p-8 flex items-center justify-center overflow-hidden cursor-pointer"
           >
-            {/* SVG Starfield Particles, Tilted Elliptical Orbits & Solar Corona Rays */}
             <svg className="absolute inset-0 w-full h-full overflow-visible pointer-events-none" viewBox="-200 -200 400 400">
-              {/* Rotating Solar Corona Rays Background */}
-              <g className="animate-spin-slow" opacity="0.35">
-                <line x1="0" y1="-120" x2="0" y2="120" stroke="#F59E0B" strokeWidth="1.5" strokeDasharray="4 8" />
-                <line x1="-120" y1="0" x2="120" y2="0" stroke="#E85D3F" strokeWidth="1.5" strokeDasharray="4 8" />
-                <line x1="-85" y1="-85" x2="85" y2="85" stroke="#FCD34D" strokeWidth="1" strokeDasharray="3 6" />
-                <line x1="-85" y1="85" x2="85" y2="-85" stroke="#F43F5E" strokeWidth="1" strokeDasharray="3 6" />
-              </g>
-
-              {/* Tilted 3D Elliptical Orbit Tracks */}
               <ellipse
                 cx="0"
                 cy="0"
@@ -151,17 +139,6 @@ export default function ProcessSection() {
                 transform="rotate(15)"
               />
 
-              {/* Twinkling Starfield Motes */}
-              <g className="animate-pulse" opacity="0.8">
-                <circle cx="-140" cy="-110" r="1.5" fill="#FFFFFF" />
-                <circle cx="150" cy="-90" r="2" fill="#FCD34D" />
-                <circle cx="-120" cy="130" r="1.5" fill="#38BDF8" />
-                <circle cx="130" cy="120" r="2" fill="#F43F5E" />
-                <circle cx="0" cy="-160" r="1" fill="#FFFFFF" />
-                <circle cx="-170" cy="0" r="1.5" fill="#FCD34D" />
-              </g>
-
-              {/* Glowing Golden-Coral Energy Beam to Active Planet */}
               <line
                 x1="0"
                 y1="0"
@@ -175,32 +152,21 @@ export default function ProcessSection() {
               <circle cx={activeX} cy={activeY} r="5" fill="#FFFFFF" />
             </svg>
 
-            {/* Central Total Solar Eclipse & Diamond-Ring Flare */}
             <div className="absolute z-20 flex items-center justify-center">
-              {/* Wide Soft Radial Amber-Coral Atmospheric Haze */}
               <div className="absolute w-48 h-48 rounded-full bg-gradient-to-tr from-[#E85D3F]/30 via-[#F59E0B]/35 to-transparent blur-3xl animate-pulse pointer-events-none" />
 
-              {/* Crisp Obsidian Moon Disc with Diamond-Ring Flare on Upper-Right */}
               <div
-                className="w-24 h-24 rounded-full bg-[#05070C] text-white flex flex-col items-center justify-center relative z-20 text-center p-2 border border-stone-800"
-                style={{
-                  boxShadow: '0 0 35px rgba(245, 158, 11, 0.5), -4px 4px 20px rgba(232, 93, 63, 0.4)',
-                }}
+                className="w-24 h-24 rounded-full bg-[#05070C] text-white flex flex-col items-center justify-center relative z-20 text-center p-2 border border-stone-800 shadow-md"
               >
-                {/* Diamond-Ring Flare Highlight */}
-                <div className="absolute top-1 right-2 w-3 h-3 bg-amber-200 rounded-full blur-[1px] animate-ping" />
                 <div className="absolute top-1.5 right-2.5 w-2 h-2 bg-white rounded-full shadow-[0_0_12px_#F59E0B]" />
-
                 <span className="text-[9px] font-mono text-[#F59E0B] font-bold tracking-widest">CORE</span>
                 <span className="text-xs font-bold tracking-wider text-white">DIGIHIGH</span>
               </div>
             </div>
 
-            {/* Orbiting Service Planets & 3D Spheres */}
             <div className="absolute inset-0 flex items-center justify-center z-30 pointer-events-none">
               {radarNodes.map((node, index) => {
                 const angle = (index * 2 * Math.PI) / radarNodes.length + angleOffset;
-                // Apply 12 degree rotation tilt to coordinates to match ellipse transform
                 const cosTilt = Math.cos((-12 * Math.PI) / 180);
                 const sinTilt = Math.sin((-12 * Math.PI) / 180);
                 const rawX = Math.cos(angle) * rx;
@@ -218,9 +184,8 @@ export default function ProcessSection() {
                     }}
                     className="pointer-events-auto flex items-center space-x-2 -translate-x-1/2 -translate-y-1/2"
                   >
-                    {/* 3D-Shaded Glowing Planet Sphere */}
                     <div
-                      className={`w-7 h-7 rounded-full bg-gradient-to-br ${node.sphereColor} shadow-[0_0_15px_rgba(255,255,255,0.3)] border border-white/30 flex items-center justify-center`}
+                      className={`w-7 h-7 rounded-full bg-gradient-to-br ${node.sphereColor} shadow-md border border-white/30 flex items-center justify-center`}
                     >
                       <div className="w-2 h-2 rounded-full bg-white/70 blur-[0.5px] -translate-x-1 -translate-y-1" />
                     </div>
@@ -231,15 +196,15 @@ export default function ProcessSection() {
                         setActiveNodeIndex(index);
                       }}
                       onMouseEnter={() => setActiveNodeIndex(index)}
-                      whileHover={{ scale: 1.12 }}
+                      whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
-                      className={`px-3 py-1.5 rounded-xl border shadow-lg font-mono text-xs font-bold transition-all cursor-pointer flex items-center space-x-1.5 ${
+                      className={`px-3 py-1.5 rounded-md border shadow-sm font-mono text-xs font-bold transition-all cursor-pointer flex items-center space-x-1.5 ${
                         isActive
-                          ? 'bg-[#111111] text-white border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.4)] ring-2 ring-amber-400/80 scale-105'
+                          ? 'bg-[#111111] text-white border-amber-400 ring-2 ring-amber-400/80'
                           : 'bg-[#111827]/90 text-stone-200 border-stone-700 hover:border-amber-400 backdrop-blur-md'
                       }`}
                     >
-                      <span className="w-2 h-2 rounded-full" style={{ backgroundColor: node.color }} />
+                      <span className="w-2 h-2 rounded-sm" style={{ backgroundColor: node.color }} />
                       <span className="whitespace-nowrap">{node.title}</span>
                     </motion.button>
                   </div>
@@ -248,27 +213,21 @@ export default function ProcessSection() {
             </div>
           </div>
 
-          {/* Right Column: Crisp White Strategy Inspector Card (lg:col-span-5) */}
           <div className="lg:col-span-5">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeNode.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.3 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.2 }}
                 className="bg-white border border-[#E4E4E7] rounded-3xl p-8 shadow-sm relative overflow-hidden"
               >
-                <div
-                  className="absolute top-0 right-0 w-32 h-32 rounded-full filter blur-3xl opacity-20 pointer-events-none"
-                  style={{ backgroundColor: activeNode.color }}
-                />
-
                 <span
-                  className="text-xs font-mono font-bold px-3 py-1 rounded-full border shadow-sm inline-block mb-4"
+                  className="text-xs font-mono font-bold px-3 py-1 rounded-md border shadow-sm inline-block mb-4"
                   style={{ color: activeNode.color, borderColor: '#E4E4E7', backgroundColor: '#FAF9F6' }}
                 >
-                  ✦ {activeNode.subtitle}
+                  {activeNode.subtitle}
                 </span>
 
                 <h3 className="text-3xl font-black text-[#111111] mb-3 tracking-tight">
@@ -286,7 +245,7 @@ export default function ProcessSection() {
                     {activeNode.deliverables.map((item, idx) => (
                       <span
                         key={idx}
-                        className="text-xs font-mono font-medium px-3 py-1 rounded-full bg-[#FAF9F6] text-[#52525B] border border-[#E4E4E7]"
+                        className="text-xs font-mono font-medium px-3 py-1 rounded-md bg-[#FAF9F6] text-[#52525B] border border-[#E4E4E7]"
                       >
                         {item}
                       </span>
@@ -296,7 +255,7 @@ export default function ProcessSection() {
 
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center w-full px-7 py-4 text-sm font-bold text-white bg-[#111111] hover:bg-[#E85D3F] rounded-2xl shadow-sm transition-all duration-300"
+                  className="inline-flex items-center justify-center w-full px-7 py-4 text-sm font-bold text-white bg-[#111111] hover:bg-[#E85D3F] rounded-lg shadow-sm transition-all duration-200"
                 >
                   <span>GET A QUOTE &rarr;</span>
                 </Link>

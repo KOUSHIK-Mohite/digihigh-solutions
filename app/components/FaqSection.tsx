@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Sparkles } from 'lucide-react';
 
 interface FaqItem {
   question: string;
@@ -35,12 +36,13 @@ export default function FaqSection() {
   };
 
   return (
-    <section id="faq" className="py-12 md:py-16 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6] border-t border-[#E4E4E7] scroll-mt-20">
+    <section id="faq" className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6] border-t border-[#E4E4E7] scroll-mt-20">
       <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-10 md:mb-12">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-stone-200/90 text-[11px] font-semibold tracking-wider uppercase text-[#E85D3F] whitespace-nowrap shadow-xs mb-3">
-            Frequently Asked Questions
-          </span>
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white border border-[#E4E4E7] text-xs font-semibold tracking-wider uppercase text-[#E85D3F] mb-3 shadow-sm">
+            <Sparkles className="w-3.5 h-3.5 text-[#E85D3F]" />
+            <span>Frequently Asked Questions</span>
+          </div>
           <h2 className="text-4xl sm:text-6xl font-black tracking-tight text-[#111111]">
             Everything you need to <span className="italic font-serif text-[#E85D3F]">know</span>.
           </h2>
@@ -52,7 +54,7 @@ export default function FaqSection() {
             return (
               <div
                 key={index}
-                className="bg-white border border-[#E4E4E7] rounded-3xl overflow-hidden shadow-sm transition-colors duration-300 hover:border-[#111111]"
+                className="bg-white border border-[#E4E4E7] rounded-3xl overflow-hidden shadow-sm transition-colors duration-200 hover:border-[#111111]"
               >
                 <button
                   onClick={() => toggleFaq(index)}
@@ -61,7 +63,7 @@ export default function FaqSection() {
                   <span className="text-lg sm:text-xl font-bold text-[#111111] pr-4">
                     {faq.question}
                   </span>
-                  <span className={`w-8 h-8 rounded-full bg-[#FAF9F6] border border-[#E4E4E7] flex items-center justify-center font-mono text-[#E85D3F] font-bold transition-transform duration-300 flex-shrink-0 ${isOpen ? 'rotate-45 bg-[#111111] text-white' : ''}`}>
+                  <span className={`w-8 h-8 rounded-md bg-[#FAF9F6] border border-[#E4E4E7] flex items-center justify-center font-mono text-[#E85D3F] font-bold transition-transform duration-200 flex-shrink-0 ${isOpen ? 'rotate-45 bg-[#111111] text-white' : ''}`}>
                     +
                   </span>
                 </button>
@@ -71,7 +73,7 @@ export default function FaqSection() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: 'easeInOut' }}
+                      transition={{ duration: 0.2 }}
                     >
                       <div className="px-6 sm:px-8 pb-8 pt-2 text-[#52525B] text-base leading-relaxed font-light border-t border-[#E4E4E7]/50">
                         {faq.answer}

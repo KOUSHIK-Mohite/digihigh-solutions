@@ -29,8 +29,8 @@ export default function Footer() {
             <p className="text-stone-600 text-sm leading-relaxed font-light">
               Elevating your digital presence with innovative marketing, high-performance web engineering, and AI-powered growth strategies.
             </p>
-            <div className="inline-flex items-center space-x-2 px-3 py-1.5 bg-white border border-stone-200 rounded-full text-xs font-mono text-stone-700 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#E85D3F] animate-pulse" />
+            <div className="inline-flex items-center space-x-2 px-3 py-1.5 bg-white border border-stone-200 rounded-md text-xs font-mono text-stone-700 shadow-sm">
+              <span className="w-2 h-2 rounded-sm bg-[#E85D3F] animate-pulse" />
               <span>24/7 IST &bull; BENGALURU, INDIA</span>
             </div>
           </div>
@@ -137,16 +137,24 @@ export default function Footer() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                <span>Bengaluru, Karnataka, India &bull; Open 24/7 (All Days) &mdash; IST</span>
+                <span>Bengaluru, Karnataka, India &bull; Open 24/7 (All Days) - IST</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom Copyright Bar */}
+        {/* Bottom Copyright & Legal Links Bar */}
         <div className="border-t border-stone-200 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-stone-500 font-mono">
           <p>&copy; 2026 DigiHigh Solutions. All rights reserved.</p>
-          <p className="mt-4 sm:mt-0">Available 24/7 in IST for Client Support & Inquiries</p>
+          <div className="flex items-center space-x-6 mt-4 sm:mt-0">
+            <Link href="/privacy" className="hover:text-[#E85D3F] transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-[#E85D3F] transition-colors">
+              Terms & Conditions
+            </Link>
+            <span>Available 24/7 IST</span>
+          </div>
         </div>
       </div>
     </footer>

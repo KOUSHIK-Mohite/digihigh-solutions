@@ -51,10 +51,10 @@ export default function Hero() {
       <div className="max-w-7xl mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center my-auto">
         {/* Left Column: Bold Editorial Copy (lg:col-span-6) */}
         <div ref={leftColRef} className="lg:col-span-6 space-y-8">
-          <div className="inline-flex items-center space-x-3 px-4 py-2 rounded-full bg-white/90 backdrop-blur-md border border-[#E4E4E7] shadow-sm">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#E85D3F] md:animate-pulse" />
+          <div className="inline-flex items-center space-x-3 px-4 py-2 rounded-md bg-white/90 backdrop-blur-md border border-[#E4E4E7] shadow-sm">
+            <span className="w-2.5 h-2.5 rounded-sm bg-[#E85D3F] md:animate-pulse" />
             <span className="text-xs font-mono uppercase tracking-widest text-[#111111] font-bold">
-              CREATIVE DIGITAL MARKETING & WEB STUDIO &mdash; BENGALURU
+              CREATIVE DIGITAL MARKETING & WEB STUDIO - BENGALURU
             </span>
           </div>
 
@@ -95,15 +95,15 @@ export default function Hero() {
           {/* Bottom 3-Column Authentic Trust Strip */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-6 border-t border-[#E4E4E7]/80">
             <div className="flex items-center space-x-2.5 bg-white/90 backdrop-blur-md p-3 rounded-xl border border-[#E4E4E7] text-xs font-mono text-[#52525B] font-semibold shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#E85D3F]" />
+              <span className="w-2 h-2 rounded-sm bg-[#E85D3F]" />
               <span>Tailored Brand Strategy</span>
             </div>
             <div className="flex items-center space-x-2.5 bg-white/90 backdrop-blur-md p-3 rounded-xl border border-[#E4E4E7] text-xs font-mono text-[#52525B] font-semibold shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#E85D3F]" />
+              <span className="w-2 h-2 rounded-sm bg-[#E85D3F]" />
               <span>Transparent Reporting</span>
             </div>
             <div className="flex items-center space-x-2.5 bg-white/90 backdrop-blur-md p-3 rounded-xl border border-[#E4E4E7] text-xs font-mono text-[#52525B] font-semibold shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#E85D3F]" />
+              <span className="w-2 h-2 rounded-sm bg-[#E85D3F]" />
               <span>24/7 IST Support</span>
             </div>
           </div>

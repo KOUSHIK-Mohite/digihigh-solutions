@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { MessageSquare, TrendingUp, Search, Cpu, Zap } from 'lucide-react';
 import Navbar from '@/app/components/Navbar';
 import Footer from '@/app/components/Footer';
 
@@ -18,7 +19,7 @@ const services = [
     title: 'Social Media Management',
     description: 'Build thriving brand communities and drive high-engagement campaigns across Instagram, LinkedIn, and Twitter.',
     deliverables: ['Content Strategy', 'Community Growth', 'Analytics & Reports'],
-    icon: '💬',
+    icon: <MessageSquare className="w-6 h-6 text-[#E85D3F]" />,
   },
   {
     number: '02',
@@ -26,7 +27,7 @@ const services = [
     title: 'Digital Marketing & Ads',
     description: 'Scale revenue with data-driven performance marketing, high-ROI paid ads, and holistic multi-channel funnels.',
     deliverables: ['PPC & Meta Ads', 'Conversion Optimization', 'Retargeting Funnels'],
-    icon: '📈',
+    icon: <TrendingUp className="w-6 h-6 text-[#E85D3F]" />,
   },
   {
     number: '03',
@@ -34,7 +35,7 @@ const services = [
     title: 'SEO & Keyword Optimization',
     description: 'Dominate search rankings and capture organic high-intent traffic with technical SEO and authoritative content architecture.',
     deliverables: ['Technical Audit', 'Keyword Dominance', 'Backlink Building'],
-    icon: '🔍',
+    icon: <Search className="w-6 h-6 text-[#E85D3F]" />,
   },
   {
     number: '04',
@@ -42,7 +43,7 @@ const services = [
     title: 'AI-Powered Content Creation',
     description: 'Supercharge your brand voice with bleeding-edge generative AI workflows, copywriting, and dynamic visual media.',
     deliverables: ['Generative Copy', 'Visual Asset Scaling', 'Personalized Messaging'],
-    icon: '✨',
+    icon: <Cpu className="w-6 h-6 text-[#E85D3F]" />,
   },
   {
     number: '05',
@@ -50,7 +51,7 @@ const services = [
     title: 'Website Development',
     description: 'Architect lightning-fast, conversion-optimized, and visually stunning web experiences built for modern enterprises.',
     deliverables: ['Next.js / React', 'Immersive UI/UX', 'Blazing Performance'],
-    icon: '⚡',
+    icon: <Zap className="w-6 h-6 text-[#E85D3F]" />,
   },
 ];
 
@@ -85,7 +86,9 @@ export default function ServicesPage() {
               <div className="max-w-3xl space-y-4">
                 <div className="flex items-center space-x-4">
                   <span className="text-2xl font-black font-mono text-[#E85D3F]">{service.number}</span>
-                  <span className="text-2xl p-3 bg-[#FAF9F6] rounded-2xl border border-[#E4E4E7]">{service.icon}</span>
+                  <div className="p-3 bg-[#FAF9F6] rounded-xl border border-[#E4E4E7] flex items-center justify-center">
+                    {service.icon}
+                  </div>
                 </div>
                 <h2 className="text-3xl font-black text-[#111111] tracking-tight">{service.title}</h2>
                 <p className="text-[#52525B] text-base leading-relaxed font-light">{service.description}</p>
@@ -93,7 +96,7 @@ export default function ServicesPage() {
                   {service.deliverables.map((item, idx) => (
                     <span
                       key={idx}
-                      className="text-xs font-mono font-medium px-3 py-1 rounded-full bg-[#FAF9F6] text-[#52525B] border border-[#E4E4E7]"
+                      className="text-xs font-mono font-medium px-3 py-1 rounded-md bg-[#FAF9F6] text-[#52525B] border border-[#E4E4E7]"
                     >
                       {item}
                     </span>
@@ -104,7 +107,7 @@ export default function ServicesPage() {
               <div className="flex-shrink-0 w-full lg:w-auto flex justify-end">
                 <Link
                   href={`/services/${service.slug}`}
-                  className="w-full lg:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white bg-[#111111] hover:bg-[#E85D3F] rounded-2xl shadow-sm transition-all duration-300"
+                  className="w-full lg:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white bg-[#111111] hover:bg-[#E85D3F] rounded-lg shadow-sm transition-all duration-200"
                 >
                   <span>EXPLORE SERVICE &rarr;</span>
                 </Link>
@@ -116,7 +119,7 @@ export default function ServicesPage() {
 
       {/* Closing CTA */}
       <section className="py-24 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6] border-t border-[#E4E4E7]">
-        <div className="max-w-4xl mx-auto text-center bg-white border border-[#E4E4E7] rounded-3xl p-10 sm:p-16 shadow-xl space-y-6">
+        <div className="max-w-4xl mx-auto text-center bg-white border border-[#E4E4E7] rounded-3xl p-10 sm:p-16 shadow-sm space-y-6">
           <span className="text-xs uppercase tracking-widest text-[#E85D3F] font-mono font-bold">
             [ READY TO GROW? ]
           </span>
@@ -127,7 +130,7 @@ export default function ServicesPage() {
           <div className="pt-4">
             <Link
               href="/contact"
-              className="inline-flex items-center px-9 py-4 text-base font-bold text-white bg-[#111111] hover:bg-[#E85D3F] rounded-2xl shadow-lg transition-all"
+              className="inline-flex items-center px-9 py-4 text-base font-bold text-white bg-[#111111] hover:bg-[#E85D3F] rounded-lg shadow-sm transition-all"
             >
               GET A QUOTE &rarr;
             </Link>

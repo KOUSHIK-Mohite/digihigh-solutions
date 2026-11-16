@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion, useInView } from 'framer-motion';
+import { Sparkles } from 'lucide-react';
 import MagneticButton from './MagneticButton';
 
 const treeStages = [
@@ -10,7 +11,7 @@ const treeStages = [
     stage: 0,
     label: '01 Brand Seed',
     shortTitle: 'Brand Foundation',
-    title: 'Stage 01 — Brand Foundation',
+    title: 'Stage 01 - Brand Foundation',
     badge: 'Foundation',
     description: 'Establishing your core identity, positioning, and initial online presence.',
   },
@@ -18,7 +19,7 @@ const treeStages = [
     stage: 1,
     label: '02 Social & Ads',
     shortTitle: 'Audience Reach',
-    title: 'Stage 02 — Audience Reach',
+    title: 'Stage 02 - Audience Reach',
     badge: '+ Social Media & Ads',
     description: 'Nurturing awareness with consistent social storytelling and targeted paid campaigns.',
   },
@@ -26,7 +27,7 @@ const treeStages = [
     stage: 2,
     label: '03 SEO & AI',
     shortTitle: 'Organic Momentum',
-    title: 'Stage 03 — Organic Momentum',
+    title: 'Stage 03 - Organic Momentum',
     badge: '+ SEO & AI Content',
     description: 'Fueling long-term search visibility with keyword strategy and AI-assisted content.',
   },
@@ -34,7 +35,7 @@ const treeStages = [
     stage: 3,
     label: '04 Next.js Web',
     shortTitle: 'Conversion Engine',
-    title: 'Stage 04 — Conversion Engine',
+    title: 'Stage 04 - Conversion Engine',
     badge: '+ Next.js Web & Optimization',
     description: 'Supporting every visitor with a fast, responsive Next.js website built to convert.',
   },
@@ -42,7 +43,7 @@ const treeStages = [
     stage: 4,
     label: '05 Brand Growth',
     shortTitle: 'Lasting Harvest',
-    title: 'Stage 05 — Lasting Harvest',
+    title: 'Stage 05 - Lasting Harvest',
     badge: 'Business Success & Growth',
     description: 'Compounding brand authority, qualified enquiries, and sustainable digital growth.',
   },
@@ -54,13 +55,12 @@ export default function GrowthTreeSection() {
   const [activeStage, setActiveStage] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Auto-playing growth tree loop (paused when offscreen or hovered)
   useEffect(() => {
     if (isPaused || !isInView) return;
 
     const interval = setInterval(() => {
       setActiveStage((prev) => (prev + 1) % treeStages.length);
-    }, 2600);
+    }, 2800);
 
     return () => clearInterval(interval);
   }, [isPaused, isInView]);
@@ -68,12 +68,13 @@ export default function GrowthTreeSection() {
   const currentStage = treeStages[activeStage];
 
   return (
-    <section id="growth" ref={sectionRef} className="py-12 md:py-16 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6] text-[#111111] relative w-full max-w-full overflow-hidden border-t border-[#E4E4E7] scroll-mt-20">
+    <section id="growth" ref={sectionRef} className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6] text-[#111111] relative w-full max-w-full overflow-hidden border-t border-[#E4E4E7] scroll-mt-20">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-stone-200/90 text-[11px] font-semibold tracking-wider uppercase text-[#E85D3F] whitespace-nowrap shadow-xs mb-3">
-            Organic & Compounding Growth
-          </span>
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white border border-[#E4E4E7] text-xs font-semibold tracking-wider uppercase text-[#E85D3F] mb-3 shadow-sm">
+            <Sparkles className="w-3.5 h-3.5 text-[#E85D3F]" />
+            <span>Organic & Compounding Growth</span>
+          </div>
           <h2 className="text-4xl sm:text-6xl font-black tracking-tight text-[#111111] mb-6">
             Nurturing Brands from a <span className="italic font-serif text-[#E85D3F]">Small Sprout</span> to Full Harvest.
           </h2>
@@ -82,13 +83,11 @@ export default function GrowthTreeSection() {
           </p>
         </div>
 
-        <div className="max-w-6xl mx-auto bg-white border border-[#E4E4E7] rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-[#E85D3F]/10 via-[#FDBA74]/15 to-transparent rounded-full filter blur-2xl pointer-events-none" />
-
+        <div className="max-w-6xl mx-auto bg-white border border-[#E4E4E7] rounded-3xl p-8 sm:p-12 shadow-sm relative overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-6">
               <span className="text-xs uppercase tracking-widest text-[#E85D3F] font-mono font-bold block">
-                ✦ STAGE {activeStage + 1} / {currentStage.badge}
+                STAGE {activeStage + 1} / {currentStage.badge}
               </span>
 
               <h3 className="text-3xl sm:text-4xl font-black text-[#111111] tracking-tight">
@@ -118,7 +117,7 @@ export default function GrowthTreeSection() {
                 <MagneticButton>
                   <Link
                     href="/contact"
-                    className="inline-flex items-center px-8 py-4 text-sm font-bold text-white bg-[#111111] hover:bg-[#E85D3F] rounded-2xl shadow-lg transition-all duration-300"
+                    className="inline-flex items-center px-8 py-4 text-sm font-bold text-white bg-[#111111] hover:bg-[#E85D3F] rounded-lg shadow-sm transition-all duration-200"
                   >
                     <span>PLANT YOUR STRATEGY &rarr;</span>
                   </Link>
@@ -130,13 +129,13 @@ export default function GrowthTreeSection() {
               <div
                 onMouseEnter={() => setIsPaused(true)}
                 onMouseLeave={() => setIsPaused(false)}
-                className="rounded-2xl border border-stone-200/80 bg-[#FAF9F6] relative overflow-hidden flex flex-col justify-between shadow-inner cursor-pointer"
+                className="rounded-2xl border border-[#E4E4E7] bg-[#FAF9F6] relative overflow-hidden flex flex-col justify-between shadow-inner cursor-pointer"
               >
                 <div className="w-full flex items-center justify-between gap-3 px-5 pt-5 z-10">
-                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-stone-200/90 shadow-xs text-xs font-semibold text-[#111111] whitespace-nowrap">
-                    <span className="w-2 h-2 rounded-full bg-[#0D9488]" />
-                    <span>Stage 0{activeStage + 1} &bull; {currentStage.shortTitle}</span>
-                  </span>
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white border border-[#E4E4E7] shadow-sm text-xs font-semibold text-[#111111] whitespace-nowrap">
+                    <span className="w-2 h-2 rounded-sm bg-[#0D9488]" />
+                    <span>Stage 0{activeStage + 1} - {currentStage.shortTitle}</span>
+                  </div>
                   <span className="text-[11px] font-mono text-stone-400 whitespace-nowrap hidden sm:inline">
                     LIVE SEQUENCE
                   </span>
@@ -144,14 +143,6 @@ export default function GrowthTreeSection() {
 
                 <div className="relative my-auto flex items-center justify-center h-52 sm:h-56 z-10 py-4">
                   <div className="relative w-full h-full flex items-center justify-center">
-                    {activeStage >= 3 && (
-                      <motion.div
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        className="absolute w-44 h-44 rounded-full bg-gradient-to-tr from-amber-400/20 via-orange-300/10 to-transparent blur-xl pointer-events-none"
-                      />
-                    )}
-
                     <svg className="w-52 h-52 relative z-20" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <ellipse cx="100" cy="170" rx="60" ry="16" fill="#D4D4D8" />
                       <ellipse cx="100" cy="172" rx="45" ry="10" fill="#A1A1AA" />
@@ -160,7 +151,7 @@ export default function GrowthTreeSection() {
                         <motion.path
                           initial={{ pathLength: 0, opacity: 0 }}
                           animate={{ pathLength: 1, opacity: 1 }}
-                          transition={{ duration: 0.6 }}
+                          transition={{ duration: 0.4 }}
                           d="M 100 170 Q 95 140 90 125"
                           stroke="#0D9488"
                           strokeWidth="3.5"
@@ -181,7 +172,7 @@ export default function GrowthTreeSection() {
                           <motion.path
                             initial={{ pathLength: 0 }}
                             animate={{ pathLength: 1 }}
-                            transition={{ duration: 0.6 }}
+                            transition={{ duration: 0.4 }}
                             d="M 100 170 Q 98 120 100 90"
                             stroke="#0D9488"
                             strokeWidth="5"
@@ -190,32 +181,16 @@ export default function GrowthTreeSection() {
                           <motion.path
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
-                            transition={{ duration: 0.4 }}
+                            transition={{ duration: 0.3 }}
                             d="M 100 130 Q 75 115 70 125 Q 85 135 100 130 Z"
                             fill="#14B8A6"
                           />
                           <motion.path
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
-                            transition={{ duration: 0.4, delay: 0.2 }}
+                            transition={{ duration: 0.3, delay: 0.1 }}
                             d="M 100 115 Q 125 100 130 110 Q 115 120 100 115 Z"
                             fill="#14B8A6"
-                          />
-                          <motion.circle
-                            animate={{ y: [-20, 20], opacity: [0, 1, 0] }}
-                            transition={{ repeat: Infinity, duration: 1.2 }}
-                            cx="85"
-                            cy="90"
-                            r="2.5"
-                            fill="#38BDF8"
-                          />
-                          <motion.circle
-                            animate={{ y: [-15, 25], opacity: [0, 1, 0] }}
-                            transition={{ repeat: Infinity, duration: 1.4, delay: 0.4 }}
-                            cx="115"
-                            cy="85"
-                            r="2"
-                            fill="#38BDF8"
                           />
                         </>
                       )}
@@ -226,27 +201,11 @@ export default function GrowthTreeSection() {
                           <motion.circle
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
-                            transition={{ type: 'spring', stiffness: 200, damping: 20 }}
+                            transition={{ duration: 0.3 }}
                             cx="100"
                             cy="65"
                             r="32"
                             fill="#059669"
-                          />
-                          <motion.circle
-                            animate={{ y: [10, -10], opacity: [0, 1, 0] }}
-                            transition={{ repeat: Infinity, duration: 1.5 }}
-                            cx="90"
-                            cy="140"
-                            r="3"
-                            fill="#F59E0B"
-                          />
-                          <motion.circle
-                            animate={{ y: [15, -15], opacity: [0, 1, 0] }}
-                            transition={{ repeat: Infinity, duration: 1.8, delay: 0.3 }}
-                            cx="110"
-                            cy="130"
-                            r="2.5"
-                            fill="#F59E0B"
                           />
                         </>
                       )}
@@ -255,7 +214,7 @@ export default function GrowthTreeSection() {
                         <motion.g
                           initial={{ scale: 0.8, opacity: 0 }}
                           animate={{ scale: 1, opacity: 1 }}
-                          transition={{ duration: 0.5 }}
+                          transition={{ duration: 0.3 }}
                         >
                           <circle cx="70" cy="65" r="26" fill="#10B981" />
                           <circle cx="130" cy="65" r="26" fill="#10B981" />
@@ -267,7 +226,7 @@ export default function GrowthTreeSection() {
                         <motion.g
                           initial={{ scale: 0.5, opacity: 0 }}
                           animate={{ scale: 1, opacity: 1 }}
-                          transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+                          transition={{ duration: 0.3 }}
                         >
                           <circle cx="75" cy="58" r="6" fill="#E85D3F" />
                           <circle cx="125" cy="58" r="6" fill="#F59E0B" />
@@ -280,18 +239,14 @@ export default function GrowthTreeSection() {
                     </svg>
 
                     {activeStage === 4 && (
-                      <motion.div
-                        initial={{ y: 10, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        className="absolute bottom-1 px-3 py-1 bg-[#E85D3F] text-white rounded-full text-[10px] font-mono font-bold shadow-md z-30"
-                      >
-                        ✦ BRAND SUCCESS & GROWTH 🌟
-                      </motion.div>
+                      <div className="absolute bottom-1 px-3 py-1 bg-[#E85D3F] text-white rounded-md text-[10px] font-mono font-bold shadow-sm z-30">
+                        BRAND SUCCESS & GROWTH
+                      </div>
                     )}
                   </div>
                 </div>
 
-                <div className="w-full px-5 pb-5 pt-2 flex flex-wrap items-center justify-center gap-2 z-10 border-t border-stone-200">
+                <div className="w-full px-5 pb-5 pt-2 flex flex-wrap items-center justify-center gap-2 z-10 border-t border-[#E4E4E7]">
                   {treeStages.map((stg) => {
                     const isActive = stg.stage === activeStage;
                     return (
@@ -301,10 +256,10 @@ export default function GrowthTreeSection() {
                           e.stopPropagation();
                           setActiveStage(stg.stage);
                         }}
-                        className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
+                        className={`px-3.5 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
                           isActive
-                            ? 'bg-[#111111] text-white shadow-sm ring-1 ring-amber-400'
-                            : 'bg-white text-stone-600 border border-stone-200 hover:border-stone-400 shadow-2xs'
+                            ? 'bg-[#111111] text-white shadow-sm'
+                            : 'bg-white text-stone-600 border border-[#E4E4E7] hover:border-stone-400 shadow-2xs'
                         }`}
                       >
                         {stg.label}
